@@ -96,12 +96,15 @@ canvas{height:164px}
 <link rel="stylesheet" href="../type/math/katex.min.css">
 <link rel="stylesheet" href="../type/lab.css">
 <script defer src="../type/math/katex.min.js"></script>
-<script defer src="../type/equations.js"></script></head>
+<script defer src="../type/equations.js"></script><style>#presets{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 18px}#presets button{font-size:14px;padding:9px 14px}#presets button[aria-pressed=true]{background:#004ca5;color:white}#how{font-size:14px;line-height:1.55;color:#36506f;flex:1 1 350px;margin-left:6px}@media(max-width:600px){#presets button{flex:1 0 43%;padding:7px 3px}}</style></head>
 <body>
 <header><nav class="wrap"><span><svg width="36" height="26" viewBox="0 0 36 26"><rect width="36" height="26" rx="7" fill="#0050ad"/><path d="M4 13Q8 -6 12 13T20 13T27 13T33 13" stroke="#9be5ff" stroke-width="2.4" fill="none"/></svg><strong>ERICA</strong>　<span class="brand">물리 실험실</span></span><a href="https://kimyoungjin06.github.io/agentic-visualization-lab/fit/">데이터 피팅 ↗</a></nav></header>
 <main class="wrap">
 <div class="hero row"><div><div class="eyebrow"><b>LAB 01</b> 진동과 감쇠</div><h1>용수철 가상 실험실</h1><p>추를 당겼다 놓아 보세요. <b>공기저항</b>을 켜면 <b>진폭</b>이 어떻게 달라질까요?</p></div>
 <div class="mode"><button id="free" aria-pressed="true">자유 실험</button><button id="blind" aria-pressed="false">블라인드 실험</button></div></div>
+<div id="presets" role="group" aria-label="강의용 실험 조건">
+<button data-set="base">기본 실험</button><button data-set="drag">공기저항 비교</button><button data-set="noise">측정 잡음 비교</button><button data-set="unknown">미지의 실험</button>
+<span id="how" aria-live="polite">기본 조건에서 실험 시작을 누르세요. 공기저항을 꺼도 기본 감쇠는 남습니다.</span></div>
 <div class="grid">
 <section class="stage">
 <div class="row"><span id="status" role="status">● 준비</span><span id="clock">0.00 / 8 s</span></div>
@@ -146,10 +149,10 @@ canvas{height:164px}
 <div class="row"><h2>실험 조건</h2><span id="regime"></span><div class="row"><button hidden id="previous">이전 기록 ↓</button><small id="count"></small><button id="csv" disabled>↓ CSV 저장</button></div></div>
 <div class="params">
 <label>질량 m<output id="mo"></output><input id="m" type="range" min=".5" max="3" value="1" step=".1" aria-label="질량 kg"></label>
-<label>강성 k<output id="ko"></output><input id="k" type="range" min="10" max="100" value="60" aria-label="강성 N/m"></label>
+<label>강성 k<output id="ko"></output><input id="k" type="range" min="10" max="100" value="64" aria-label="강성 N/m"></label>
 <label>감쇠계수 b<output id="bo"></output><input id="b" type="range" min="0" max="40" value=".6" step=".1" aria-label="감쇠계수 N s/m"></label>
 <label>초기 변위<output id="xo"></output><input id="x" type="range" min="-10" max="10" value="8" step=".1" aria-label="초기 변위 mm"></label>
-<label>센서 잡음 σ<output id="no"></output><input id="n" type="range" min="0" max=".5" step=".01" value=".04" aria-label="센서 잡음 표준편차 mm"></label>
+<label>센서 잡음 σ<output id="no"></output><input id="n" type="range" min="0" max=".5" step=".01" value="0" aria-label="센서 잡음 표준편차 mm"></label>
 </div>
 <div class="row"><div class="row"><label>샘플링 <select id="hz"><option>10</option><option selected>50</option><option>100</option></select> Hz</label>
 <label>시간 <select id="unit"><option>s</option><option>ms</option></select></label></div>
@@ -217,6 +220,8 @@ for(let i=-10;i<=10;i++){
 $('scale').innerHTML+='<text x="280" y="92">mm</text>';
 }
 function configure(){
+ document.querySelectorAll('[data-set]').forEach(el=>el.setAttribute('aria-pressed','false'));
+ $('how').textContent=blind?'CSV로 감쇠계수와 강성을 추정한 뒤 정답을 확인하세요.':'직접 설정한 조건입니다. 비교하려면 위에서 조건을 다시 선택하세요.';
  m=blind?1:+$('m').value;k=blind?secret.k:+$('k').value;b=blind?secret.b:+$('b').value;
  x0=+$('x').value;hz=+$('hz').value;sigma=+$('n').value;unit=$('unit').value;
  alpha=b/(2*m);omega0=Math.sqrt(k/m);delta=k/m-alpha**2;
@@ -454,6 +459,17 @@ function mode(on,fresh=false){
  $('blind').setAttribute('aria-pressed',on);$('free').setAttribute('aria-pressed',!on);reset();
 }
 $('free').onclick=()=>mode(false);$('blind').onclick=()=>mode(true);$('new').onclick=()=>mode(true,true);
+function preset(key){
+ if(samples.length>1){lastCSV=makeCSV();$('previous').hidden=false}
+ if(blind)mode(false);
+ for(const [id,value] of Object.entries({m:1,k:64,b:.6,x:8,hz:50,unit:'s',n:key==='noise'?.04:0,area:'.10',gust:'0'}))$(id).value=value;
+ $('air').checked=key==='drag';
+ $('view').value=key==='drag'?'diff':'v';
+ if(key==='unknown')mode(true,true);else reset();
+ document.querySelectorAll('[data-set]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.set===key)));
+ $('how').textContent={base:'실험 시작을 누르세요. 공기저항을 꺼도 기본 감쇠는 남습니다.',drag:'기본 조건에 항력만 추가했습니다. 아래 변위 차이(µm)를 확인하세요.',noise:'잡음 표준편차만 0.04 mm로 바꿨습니다. 측정점과 이론선을 비교하세요.',unknown:'CSV로 감쇠계수와 강성을 추정한 뒤 정답을 확인하세요.'}[key];
+}
+document.querySelectorAll('[data-set]').forEach(el=>el.onclick=()=>preset(el.dataset.set));
 $('reveal').onclick=()=>{
  const gk=+$('guessK').value,gb=+$('guessB').value;
  const err=(g,v)=>(Math.abs(g/v-1)*100).toFixed(1)+'%';
@@ -484,4 +500,6 @@ function download({csv,name}){
 };
 reset();document.fonts.ready.then(draw);
 new ResizeObserver(draw).observe($('charts'));
+
+preset('base');
 </script></body></html>

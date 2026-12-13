@@ -45,7 +45,7 @@ with sync_playwright() as pw:
     p.tap("#play")
     p.wait_for_function("samples.length>10")
     p.tap("#air")
-    assert p.evaluate("air && peak>10.5 && peak<10.6 && state==='running' && $('view').value==='diff'")
+    assert p.evaluate("air && peak>10.86 && peak<10.87 && state==='running' && $('view').value==='diff'")
     assert p.is_visible("#previous")
     with p.expect_download() as ev:
         p.click("#previous")

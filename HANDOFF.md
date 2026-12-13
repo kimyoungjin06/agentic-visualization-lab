@@ -37,3 +37,7 @@
 ## ERICA 현장판
 
 gh-pages 브랜치의 erica/ 폴더에 참가자 페이지, 파일 두 개, 실습별 요청문과 세 독립 세션의 HTML을 배포했다. 루트 실험과 fit/을 갱신할 때 erica/ 및 type/을 유지한다. Figma에서 표시한 포락선의 절반 지점은 1.16초와 2.31초이다. 연구용 scripts/check_transfer.py로 모델과 실습 데이터의 일치를 확인했다.
+
+## ERICA 실험 프리셋
+
+[제작 요청문](.agents/skills/interactive-simulation/prompt.md)과 [용수철](examples/physics/spring-lab/README.md)을 연결했다. spring-lab이 Pages 루트이며 기존 피팅은 fit/이다. 강의 시연은 erica/에서 시작한다.

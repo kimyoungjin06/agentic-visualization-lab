@@ -12,7 +12,10 @@ with sync_playwright() as w:
   for page in ['','design.html','choice1.html','choice2.html','choice3.html']:
    p.goto(base+page,wait_until='domcontentloaded');p.evaluate('document.fonts.ready')
    if not page:
-    assert p.locator('details').count()==19
+    assert p.locator('details').count()==21
+    assert p.locator("#s1233 pre").first.text_content().startswith("목표는")
+    assert p.locator("#s1324 pre").first.text_content().startswith("/goal ")
+    assert p.locator("a[href='results.zip']").count()==1
     p.locator('.copy').first.click();assert p.evaluate('navigator.clipboard.readText()')==p.locator('pre').first.text_content()
     if width==1280:p.screenshot(path='home.png')
     p.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
