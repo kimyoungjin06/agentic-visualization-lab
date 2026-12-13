@@ -22,14 +22,15 @@ strong{display:block;font-size:clamp(16px,2vw,23px);font-variant-numeric:tabular
 details{margin-top:16px;padding:16px 22px}summary{font-weight:700}details p{margin-bottom:6px}footer{margin-top:20px;font-size:13px}#prompt{color:#d5e5ef;font-size:14px;margin-bottom:0}
 @media(max-width:830px){main{grid-template-columns:1fr}article,aside{padding:15px}canvas{height:240px}.stats div{padding-left:6px}small{font-size:11px}.keys{gap:7px;font-size:12px}header{font-size:12px}.row{gap:5px}h1{margin-top:18px}p{font-size:14px}}
 </style>
-<header><span><svg width="38" height="25" viewBox="0 0 38 25" aria-hidden="true"><path d="M1 13 Q5 -9 10 13 T19 13 T28 13 T37 13" fill="none" stroke="#005bd4" stroke-width="2.8"/></svg>ERICA　/　감쇠진동</span><a href="https://github.com/kimyoungjin06/agentic-research-lab/tree/REVISION/projects/damped-oscillation">연구 데이터 ↗</a><a href="https://kimyoungjin06.github.io/agentic-visualization-lab/">용수철 실험실 ↗</a></header>
-<h1>진폭이 절반이 되는 시간은?</h1>
-<p>감쇠율을 두 배로 바꿔 보세요. 파동의 높이와 봉우리 사이의 간격 중 무엇이 달라질까요?</p>
+<link rel="stylesheet" href="../type/lab.css">
+<header><span><svg width="36" height="26" viewBox="0 0 36 26"><rect width="36" height="26" rx="7" fill="#0050ad"/><path d="M4 13Q8 -6 12 13T20 13T27 13T33 13" stroke="#9be5ff" stroke-width="2.4" fill="none"/></svg><span class="wordmark">ERICA</span>　<span class="brand">물리 실험실</span></span><a href="https://kimyoungjin06.github.io/agentic-visualization-lab/">용수철 실험 ↗</a></header>
+<div class="intro"><div class="eyebrow"><b>LAB 02</b> 감쇠진동 데이터 피팅</div><h1>진폭은 언제 절반이 될까요?</h1>
+<p>감쇠율을 두 배로 바꿔 보세요. 진폭 반감기와 진동 주기 중 무엇이 달라지나요?</p></div>
 <main>
 <article><div class="row"><h2>감쇠진동</h2><small>합성 관측값 401개 · 0–8초</small></div>
 <div class="keys"><span><b style="color:#005bd4">━</b> <span id="kind">적합 곡선</span></span><label><input type="checkbox" checked id="dots"> 관측점</label><label><input type="checkbox" checked id="env"> <b style="color:#bc591e">┄</b> 포락선</label></div>
 <canvas id="graph" role="img" aria-label="시간에 따른 위치와 진폭 포락선"></canvas>
-<div class="stats" aria-live="polite"><div><small>진폭 반감기</small><strong id="half"></strong></div><div><small>진동 주기</small><strong id="period"></strong></div><div><small>오차 RMSE</small><strong id="error"></strong></div></div>
+<div class="stats" aria-live="polite"><div><small>진폭 반감기</small><strong id="half"></strong></div><div><small>진동 주기</small><strong id="period"></strong></div><div><small>오차 (RMSE)</small><strong id="error"></strong></div></div>
 </article>
 <aside><div class="row" style="margin-top:0"><h2>실험 조건</h2><button id="reset">↺ 초기화</button></div><hr>
 <div class="row"><label for="gamma">감쇠율 γ (s⁻¹)</label><output id="g"></output></div>
@@ -42,16 +43,27 @@ details{margin-top:16px;padding:16px 22px}summary{font-weight:700}details p{marg
 <div class="row scale"><small>0.50</small><small>2.00</small></div>
 <small>초기 진폭 8.00 mm · 위상 0.10 rad</small>
 <p id="prompt"></p></aside></main>
-<details><summary>실험 01　왜 반감기가 달라질까요?</summary>
-<p>위치는 x(t) = c + A exp(−γt) cos(2πft + φ)입니다. 주황색 점선은 평형 위치 c에서 양쪽으로 A exp(−γt)만큼 떨어진 포락선입니다. 진폭이 절반이 되는 시간은 ln(2)/γ이고 주기는 1/f입니다. 이 실험에서는 감쇠된 진동수 f와 γ를 독립적으로 조절합니다.</p>
+<details><summary><span>원리 이해</span>감쇠율과 반감기는 어떤 관계일까요?</summary>
+<p><span class="formula">x(t) = c + A exp(−γt) cos(2πft + φ)</span> 주황색 점선은 평형 위치 c에서 양쪽으로 A exp(−γt)만큼 떨어진 포락선입니다. 진폭이 절반이 되는 시간은 ln(2)/γ이고 주기는 1/f입니다. 이 실험에서는 감쇠된 진동수 f와 γ를 독립적으로 조절합니다.</p>
 <p>‘2배’는 적합 감쇠율의 두 배입니다. ‘적합값’은 두 변수를 복원합니다. 화면에는 반올림한 값을 표시하고 적합값 계산에는 원래 정밀도를 사용합니다. RMSE는 관측점과 현재 곡선 사이 차이의 제곱평균제곱근입니다.</p></details>
-<details><summary>실험 02　식을 모르면 어떻게 찾을까요?</summary>
+<details><summary><span>심화 탐구</span>데이터만으로 수식을 찾을 수 있을까요?</summary>
 <p>이 페이지는 감쇠진동 식을 정해 놓고 계수를 바꿉니다. Roger Guimerà 연구팀의 <a href="https://doi.org/10.1126/sciadv.aav6971">Bayesian Machine Scientist</a>는 수식의 구조까지 탐색합니다. 데이터에 잘 맞는 정도와 수식의 사전확률을 함께 고려합니다.</p>
 <p>새 실험의 진폭이 지수적으로 줄어들까요? 앞부분에서 후보식을 찾고 뒷부분의 예측 오차를 비교해 보세요. 시간 단위와 진폭의 정의도 확인하세요. 이 페이지의 곡선은 비선형 최소제곱법으로 구했습니다.</p></details>
-<footer><span>합성 데이터 · 감쇠진동 v1</span><a id="csv" download="oscillation.csv">관측값 CSV 다운로드 ↓</a></footer>
+<footer><a href="https://github.com/kimyoungjin06/agentic-research-lab/tree/REVISION/projects/damped-oscillation">연구 데이터 ↗</a><a id="csv" download="oscillation.csv">관측값 CSV 다운로드 ↓</a></footer>
 <script>
 const model=MODEL_JSON, data=DATA_JSON;
 const $=id=>document.getElementById(id);
+function valueText(id,number,unit,label=''){
+ const target=$(id);
+ const suffix=document.createElement('span');
+ suffix.className='unit';suffix.textContent=unit;
+ target.replaceChildren(String(number)+(unit?' ':''),suffix);
+ if(label){
+  const caption=document.createElement('span');
+  caption.className='caption';caption.textContent=label;
+  target.prepend(caption);
+ }
+}
 const {A,gamma,omega,phi,c}=model.parameters, base=omega/(2*Math.PI);
 let rate=gamma, hz=base;
 $('csv').href=URL.createObjectURL(new Blob(['time_s,position_mm\n'+data.map(row=>row.join(',')).join('\n')+'\n'],{type:'text/csv'}));
@@ -59,13 +71,13 @@ function draw(){
  const canvas=$('graph'),w=canvas.clientWidth,h=canvas.clientHeight,d=devicePixelRatio;
  canvas.width=w*d;canvas.height=h*d;
  const ctx=canvas.getContext('2d');ctx.scale(d,d);
- const X=t=>30+(w-42)*t/8,Y=x=>28+(h-64)*(10-x)/20;
+ const X=t=>30+(w-48)*t/8,Y=x=>28+(h-64)*(10-x)/20;
  const amp=t=>A*Math.exp(-rate*t), pos=t=>c+amp(t)*Math.cos(2*Math.PI*hz*t+phi);
  function line(points,color,width=1,dash=[]){
   ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);
   points.forEach(([x,y])=>ctx.lineTo(x,y));ctx.stroke();
  }
- ctx.font='12px system-ui';ctx.fillStyle='#52647a';ctx.fillText('위치 (mm)',0,14);
+ ctx.font='520 13px LabSans, system-ui';ctx.fillStyle='#52647a';ctx.fillText('위치 (mm)',0,14);
  ctx.textAlign='right';
  for(let y=-8;y<=8;y+=4){
   line([[30,Y(y)],[X(8),Y(y)]],y?'#e1e8ef':'#a7b5bf');
@@ -74,7 +86,7 @@ function draw(){
  ctx.textAlign='center';
  for(let i=0;i<=8;i++){
   line([[X(i),Y(10)],[X(i),Y(-10)]],'#e8edf3');
-  ctx.fillText(i,X(i),h-20);
+  ctx.fillText(i,X(i),h-21);
  }
  ctx.fillText('시간 (s)',w/2,h-3);
  if($('dots').checked){
@@ -91,9 +103,9 @@ function draw(){
   ctx.fillStyle='#a84912';ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fill();
   ctx.fillText('½  '+T.toFixed(2)+' s',Math.min(w-36,Math.max(72,x)),18);
  }
- $('half').textContent=rate?T.toFixed(2)+' s':'∞';
- $('period').textContent=(1/hz).toFixed(2)+' s';
- $('error').textContent=Math.sqrt(data.reduce((sum,[t,x])=>sum+(x-pos(t))**2,0)/data.length).toFixed(3)+' mm';
+ valueText('half',rate?T.toFixed(2):'∞',rate?'s':'');
+ valueText('period',(1/hz).toFixed(2),'s');
+ valueText('error',Math.sqrt(data.reduce((sum,[t,x])=>sum+(x-pos(t))**2,0)/data.length).toFixed(3),'mm');
  $('g').textContent=rate.toFixed(2);$('f').textContent=hz.toFixed(2);
  $('kind').textContent=rate===gamma&&hz===base?'적합 곡선':'가상 곡선';
  $('prompt').textContent=rate===0?'진폭이 일정해 절반으로 줄지 않습니다.':hz!==base?'진동수가 바뀌면 주기도 바뀝니다. 관측점은 그대로입니다.':rate===gamma?'슬라이더를 움직여 고정된 관측점과 비교해 보세요.':T>8?'반감기가 관측 시간 8초보다 깁니다.':'진동수는 고정되어 주기가 그대로입니다.';
@@ -111,5 +123,6 @@ $('twice').onclick=()=>preset(2*gamma);
 $('fit').onclick=()=>preset(gamma,true);
 $('reset').onclick=()=>{$('dots').checked=$('env').checked=true;preset(gamma,true)};
 $('dots').onchange=$('env').onchange=draw;
+document.fonts.ready.then(draw);
 new ResizeObserver(draw).observe($('graph'));draw();
 </script></html>
