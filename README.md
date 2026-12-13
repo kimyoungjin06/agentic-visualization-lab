@@ -5,7 +5,7 @@
 ## 시작하기
 
 1. [공통 지침](AGENTS.md)과 [현재 상태](HANDOFF.md)를 읽습니다.
-2. [첫 작업 계획](examples/physics/damped-oscillation/README.md)을 확인합니다. 현재 단계는 초기 설정입니다.
+2. [감쇠진동 교보재](examples/physics/damped-oscillation/README.md)을 확인합니다. HTML 한 파일로 실험할 수 있습니다.
 3. 저장소 루트에서 `python3 scripts/check_setup.py`로 지침 연결과 필수 파일을 검사합니다. Python 3 표준 라이브러리만 사용합니다.
 
 Codex는 AGENTS.md를 읽습니다. Claude Code와 Gemini CLI는 각각 CLAUDE.md와 GEMINI.md에서 같은 파일을 가져옵니다. 규칙 변경은 AGENTS.md에서만 합니다.

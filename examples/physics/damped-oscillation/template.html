@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>감쇠진동 실험실 · 진폭과 주기</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f8;color:#162943;margin:auto;max-width:1180px;padding:0 4% 40px;font:15px/1.65 system-ui,sans-serif;word-break:keep-all}
+header,.row,footer,.keys{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #d1dae3;padding:20px 0;font-size:13px;font-weight:650}
+svg{vertical-align:middle;margin-right:9px}a{color:#126661;text-underline-offset:4px}
+h1{font-size:clamp(28px,4vw,43px);letter-spacing:-.05em;margin:28px 0 0;line-height:1.35}p{margin:8px 0 22px;color:#495e75}
+main{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:18px}
+article,aside,details{border:1px solid #dae1e9;border-radius:18px;padding:22px;background:white}
+aside{background:#112b43;color:#fff;border:0}h2{font-size:18px;margin:0}button,input,summary,label{cursor:pointer}button{font:inherit;font-size:13px;font-weight:650;border-radius:9px;padding:9px 13px;background:#26445e;color:white;border:1px solid #52687b}button:hover,button[aria-pressed=true]{background:#88eed6;color:#112b43}
+input{accent-color:#0a8176;vertical-align:middle}input[type=range]{width:100%;margin:12px 0 0;accent-color:#83ead3;height:26px}
+canvas{display:block;width:100%;height:309px}
+.keys{justify-content:flex-start;font-size:13px;gap:14px;margin:12px 0;color:#425b73}
+.keys b{font-size:19px;vertical-align:middle}
+small{font-size:12px;color:#536780}aside small{color:#c0d1df}aside output{color:#83ead3;font:600 21px monospace}aside .row{margin:14px 0}aside .row.scale{margin:0 0 18px}
+hr{margin:22px 0;border:0;border-top:1px solid #36536a}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #dee4ed;padding-top:16px;margin-top:12px}
+.stats div{padding-left:12px;border-left:1px solid #dee4ed}.stats div:first-child{padding:0;border:0}
+strong{display:block;font-size:clamp(16px,2vw,23px);font-variant-numeric:tabular-nums}
+details{margin-top:16px;padding:16px 22px}summary{font-weight:700}details p{margin-bottom:6px}footer{margin-top:20px;font-size:13px}#prompt{color:#d5e5ef;font-size:14px;margin-bottom:0}
+@media(max-width:830px){main{grid-template-columns:1fr}article,aside{padding:15px}canvas{height:240px}.stats div{padding-left:6px}small{font-size:11px}.keys{gap:7px;font-size:12px}header{font-size:12px}.row{gap:5px}h1{margin-top:18px}p{font-size:14px}}
+</style>
+<header><span><svg width="38" height="25" viewBox="0 0 38 25" aria-hidden="true"><path d="M1 13 Q5 -9 10 13 T19 13 T28 13 T37 13" fill="none" stroke="#008779" stroke-width="2.8"/></svg>물리 실험실　/　01</span><a href="https://github.com/kimyoungjin06/agentic-research-lab/tree/REVISION/projects/damped-oscillation">연구 데이터 ↗</a></header>
+<h1>진폭이 절반이 되는 시간은?</h1>
+<p>감쇠율을 두 배로 바꿔 보세요. 파동의 높이와 봉우리 사이의 간격 중 무엇이 달라질까요?</p>
+<main>
+<article><div class="row"><h2>감쇠진동</h2><small>합성 관측값 401개 · 0–8초</small></div>
+<div class="keys"><span><b style="color:#008378">━</b> <span id="kind">적합 곡선</span></span><label><input type="checkbox" checked id="dots"> 관측점</label><label><input type="checkbox" checked id="env"> <b style="color:#bc591e">┄</b> 포락선</label></div>
+<canvas id="graph" role="img" aria-label="시간에 따른 위치와 진폭 포락선"></canvas>
+<div class="stats" aria-live="polite"><div><small>진폭 반감기</small><strong id="half"></strong></div><div><small>진동 주기</small><strong id="period"></strong></div><div><small>오차 RMSE</small><strong id="error"></strong></div></div>
+</article>
+<aside><div class="row" style="margin-top:0"><h2>실험 조건</h2><button id="reset">↺ 초기화</button></div><hr>
+<div class="row"><label for="gamma">감쇠율 γ (s⁻¹)</label><output id="g"></output></div>
+<input type="range" min="0" max="1.2" step=".01" id="gamma" value=".3">
+<div class="row scale"><small>0</small><small>1.20</small></div>
+<div class="row"><button id="zero">감쇠 없음</button><button id="fit">적합값</button><button id="twice">2배</button></div>
+<hr>
+<div class="row"><label for="freq">진동수 f (Hz)</label><output id="f"></output></div>
+<input type="range" id="freq" min=".5" max="2" value="1.25" step=".01">
+<div class="row scale"><small>0.50</small><small>2.00</small></div>
+<small>초기 진폭 8.00 mm · 위상 0.10 rad</small>
+<p id="prompt"></p></aside></main>
+<details><summary>실험 01　왜 반감기가 달라질까요?</summary>
+<p>위치는 x(t) = c + A exp(−γt) cos(2πft + φ)입니다. 주황색 점선은 평형 위치 c에서 양쪽으로 A exp(−γt)만큼 떨어진 포락선입니다. 진폭이 절반이 되는 시간은 ln(2)/γ이고 주기는 1/f입니다. 이 실험에서는 감쇠된 진동수 f와 γ를 독립적으로 조절합니다.</p>
+<p>‘2배’는 적합 감쇠율의 두 배입니다. ‘적합값’은 두 변수를 복원합니다. 화면에는 반올림한 값을 표시하고 적합값 계산에는 원래 정밀도를 사용합니다. RMSE는 관측점과 현재 곡선 사이 차이의 제곱평균제곱근입니다.</p></details>
+<details><summary>실험 02　식을 모르면 어떻게 찾을까요?</summary>
+<p>이 페이지는 감쇠진동 식을 정해 놓고 계수를 바꿉니다. Roger Guimerà 연구팀의 <a href="https://doi.org/10.1126/sciadv.aav6971">Bayesian Machine Scientist</a>는 수식의 구조까지 탐색합니다. 데이터에 잘 맞는 정도와 수식의 사전확률을 함께 고려합니다.</p>
+<p>새 실험의 진폭이 지수적으로 줄어들까요? 앞부분에서 후보식을 찾고 뒷부분의 예측 오차를 비교해 보세요. 시간 단위와 진폭의 정의도 확인하세요. 이 페이지의 곡선은 비선형 최소제곱법으로 구했습니다.</p></details>
+<footer><span>합성 데이터 · 감쇠진동 v1</span><a id="csv" download="oscillation.csv">관측값 CSV 다운로드 ↓</a></footer>
+<script>
+const model=MODEL_JSON, data=DATA_JSON;
+const $=id=>document.getElementById(id);
+const {A,gamma,omega,phi,c}=model.parameters, base=omega/(2*Math.PI);
+let rate=gamma, hz=base;
+$('csv').href=URL.createObjectURL(new Blob(['time_s,position_mm\n'+data.map(row=>row.join(',')).join('\n')+'\n'],{type:'text/csv'}));
+function draw(){
+ const canvas=$('graph'),w=canvas.clientWidth,h=canvas.clientHeight,d=devicePixelRatio;
+ canvas.width=w*d;canvas.height=h*d;
+ const ctx=canvas.getContext('2d');ctx.scale(d,d);
+ const X=t=>30+(w-42)*t/8,Y=x=>28+(h-64)*(10-x)/20;
+ const amp=t=>A*Math.exp(-rate*t), pos=t=>c+amp(t)*Math.cos(2*Math.PI*hz*t+phi);
+ function line(points,color,width=1,dash=[]){
+  ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);
+  points.forEach(([x,y])=>ctx.lineTo(x,y));ctx.stroke();
+ }
+ ctx.font='12px system-ui';ctx.fillStyle='#52647a';ctx.fillText('위치 (mm)',0,14);
+ ctx.textAlign='right';
+ for(let y=-8;y<=8;y+=4){
+  line([[30,Y(y)],[X(8),Y(y)]],y?'#e1e8ef':'#a7b5bf');
+  ctx.fillText(y,23,Y(y)+4);
+ }
+ ctx.textAlign='center';
+ for(let i=0;i<=8;i++){
+  line([[X(i),Y(10)],[X(i),Y(-10)]],'#e8edf3');
+  ctx.fillText(i,X(i),h-20);
+ }
+ ctx.fillText('시간 (s)',w/2,h-3);
+ if($('dots').checked){
+  ctx.fillStyle='#354c7899';
+  for(let [t,x] of data){ctx.beginPath();ctx.arc(X(t),Y(x),w<420?1.4:2.2,0,7);ctx.fill()}
+ }
+ const curve=fn=>Array.from({length:1001},(_,i)=>[X(i*.008),Y(fn(i*.008))]);
+ if($('env').checked)for(let sign of [-1,1])line(curve(t=>c+sign*amp(t)),'#c05b22',1.6,[5,4]);
+ line(curve(pos),'#008378',2.4);
+ const T=Math.LN2/rate;
+ if(T<=8){
+  const x=X(T),y=Y(c+A/2);
+  line([[x,y],[x,Y(-10)]],'#b95318',1.4,[3,4]);
+  ctx.fillStyle='#a84912';ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fill();
+  ctx.fillText('½  '+T.toFixed(2)+' s',Math.min(w-36,Math.max(72,x)),18);
+ }
+ $('half').textContent=rate?T.toFixed(2)+' s':'∞';
+ $('period').textContent=(1/hz).toFixed(2)+' s';
+ $('error').textContent=Math.sqrt(data.reduce((sum,[t,x])=>sum+(x-pos(t))**2,0)/data.length).toFixed(3)+' mm';
+ $('g').textContent=rate.toFixed(2);$('f').textContent=hz.toFixed(2);
+ $('kind').textContent=rate===gamma&&hz===base?'적합 곡선':'가상 곡선';
+ $('prompt').textContent=rate===0?'진폭이 일정해 절반으로 줄지 않습니다.':hz!==base?'진동수가 바뀌면 주기도 바뀝니다. 관측점은 그대로입니다.':rate===gamma?'슬라이더를 움직여 고정된 관측점과 비교해 보세요.':T>8?'반감기가 관측 시간 8초보다 깁니다.':'진동수는 고정되어 주기가 그대로입니다.';
+ for(let [id,val] of [['zero',0],['fit',gamma],['twice',2*gamma]])$(id).setAttribute('aria-pressed',rate===val&&(id!=='fit'||hz===base));
+}
+function preset(r,restore=false){
+ rate=r;$('gamma').value=r;
+ if(restore){hz=base;$('freq').value=base}
+ draw();
+}
+$('gamma').oninput=e=>{rate=+e.target.value;draw()};
+$('freq').oninput=e=>{hz=+e.target.value;draw()};
+$('zero').onclick=()=>preset(0);
+$('twice').onclick=()=>preset(2*gamma);
+$('fit').onclick=()=>preset(gamma,true);
+$('reset').onclick=()=>{$('dots').checked=$('env').checked=true;preset(gamma,true)};
+$('dots').onchange=$('env').onchange=draw;
+new ResizeObserver(draw).observe($('graph'));draw();
+</script></html>
