@@ -8,6 +8,8 @@
 
 ## 시작하기
 
+[참가자 실습실](https://kimyoungjin06.github.io/agentic-visualization-lab/erica/) · [시작 파일](https://kimyoungjin06.github.io/agentic-visualization-lab/erica/start.zip) · [1부 복구본](https://kimyoungjin06.github.io/agentic-visualization-lab/erica/resume.zip)
+
 [용수철 가상 실험실](https://kimyoungjin06.github.io/agentic-visualization-lab/) · [수업용 실험 절차](examples/physics/spring-lab/README.md)
 
 1. [공통 지침](AGENTS.md), [설계 기준](DESIGN.md)과 [현재 상태](HANDOFF.md)를 읽습니다.

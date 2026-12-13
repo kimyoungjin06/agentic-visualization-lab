@@ -32,3 +32,11 @@
 - 일시정지 중에는 관측점이 늘지 않아야 한다. 초기화 후 이전 점이 남지 않는지, 50 Hz로 8초간 양 끝을 포함해 기록할 때 401점인지 확인한다. 감쇠율을 두 배로 하면 지수 포락선의 반감기가 절반이 되는지 확인한다.
 - 시작, 일시정지, 초기화와 현재 값이 먼저 보이게 한다. 320, 390, 768, 1024, 1280px에서 수식, 축, 버튼의 잘림과 키보드 조작을 검사한다. [서체와 수식](examples/physics/type/README.md)의 배포 절차를 따른다.
 - 수업에는 [GitHub Pages 실험](https://kimyoungjin06.github.io/agentic-visualization-lab/)과 [피팅 화면](https://kimyoungjin06.github.io/agentic-visualization-lab/fit/)을 안내한다. 오프라인 HTML 다운로드는 요청할 때만 노출한다. 배포 후 두 주소에서 직접 동작을 확인하고 미확인 항목은 구분한다.
+
+## 예제 화면을 만들 때
+
+- 학생이 직접 바꿀 값 하나와 화면에서 확인할 기준값을 적는다. 단위, 초기화, 경계값, 작은 화면과 키보드 조작을 함께 검사한다.
+- Figma에는 수치에서 계산한 곡선과 강조점을 분리해 배치한다. 텍스트 레이어가 없는지 확인한다. 제목과 단위는 웹에서 읽을 수 있는 텍스트로 표시하고 그림에는 설명을 단다.
+- 지침을 비교할 때는 같은 요청과 공통 입력, 제한 시간을 기록한다. 조건을 가린 채 먼저 조작해 보고 결과를 공개한다. 한 번의 결과에서 도구 성능의 우열을 결론짓지 않는다.
+
+[참가자용 실습실](https://kimyoungjin06.github.io/agentic-visualization-lab/erica/) · [화면 비교](https://kimyoungjin06.github.io/agentic-visualization-lab/erica/design.html) · [배포 파일](https://github.com/kimyoungjin06/agentic-visualization-lab/tree/gh-pages/erica)
