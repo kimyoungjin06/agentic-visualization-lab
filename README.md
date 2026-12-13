@@ -2,6 +2,10 @@
 
 **인터랙티브 교보재 제작** · 연구 모델을 학생이 직접 조작하며 가설을 확인할 수 있는 웹 교보재로 만듭니다.
 
+## 공개 기본값과 개인 설정
+
+[기본 사용법과 스킬](HARNESS.md) · 설정 없이 바로 시작할 수 있습니다. 선택적으로 `python3 scripts/harness.py init`을 실행하면 Git에서 제외되는 개인 설정 파일이 생깁니다.
+
 ## 시작하기
 
 [용수철 가상 실험실](https://kimyoungjin06.github.io/agentic-visualization-lab/) · [수업용 실험 절차](examples/physics/spring-lab/README.md)
