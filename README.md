@@ -4,6 +4,8 @@
 
 ## 시작하기
 
+[용수철 가상 실험실](https://kimyoungjin06.github.io/agentic-visualization-lab/) · [수업용 실험 절차](examples/physics/spring-lab/README.md)
+
 1. [공통 지침](AGENTS.md)과 [현재 상태](HANDOFF.md)를 읽습니다.
 2. [감쇠진동 교보재](examples/physics/damped-oscillation/README.md)을 확인합니다. HTML 한 파일로 실험할 수 있습니다.
 3. 저장소 루트에서 `python3 scripts/check_setup.py`로 지침 연결과 필수 파일을 검사합니다. Python 3 표준 라이브러리만 사용합니다.

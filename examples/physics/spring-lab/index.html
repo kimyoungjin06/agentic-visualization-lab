@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>용수철 가상 실험실 · 진동과 감쇠</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:#142e39;font:15px/1.5 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+.wrap{max-width:1190px;width:94%;margin:auto}header{background:white;border-bottom:1px solid #d8e1e1}
+.row,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav{min-height:62px;padding:10px 0;font-weight:700}nav svg{vertical-align:middle;margin-right:8px}
+a{color:#096d67;font-size:13px;text-underline-offset:4px}h1{font-size:clamp(25px,3vw,36px);margin:0;letter-spacing:-.055em}h2{font-size:17px;margin:0}
+p{margin:5px 0;color:#536876}.hero{margin:24px 0 19px}.mode{background:#dfe8e9;border-radius:12px;padding:4px;display:flex}
+button,select,input,summary{cursor:pointer}button,select{font:inherit;font-weight:600;font-size:14px;color:inherit;background:#fff;border:1px solid #d8e2e4;border-radius:9px;padding:10px 15px}
+button:hover:not(:disabled){filter:brightness(.94)}button:disabled{opacity:.48;cursor:default}.mode button{border:none;background:transparent;padding:9px 16px}.mode button[aria-pressed=true]{background:white;color:#007164;box-shadow:0 1px 4px #1232}
+.grid{display:grid;grid-template-columns:35% minmax(0,1fr);gap:16px}
+section,details{background:white;border-radius:18px;border:1px solid #dce6e7;padding:20px;min-width:0}
+.stage{color:#f6ffff;background:radial-gradient(ellipse at 44% 40%,#274755,#102836 77%);border:0;position:relative;display:flex;flex-direction:column;align-items:stretch}
+#rig{width:100%;height:325px;display:block;margin:auto}
+#mass{touch-action:none;cursor:grab}#mass:active{cursor:grabbing}
+#status{font-size:13px;color:#8ce5cf}.stage .row{min-height:30px}
+#tip{text-align:center;color:#c2dde5;font-size:13px;margin:3px auto 14px}.bar{flex-wrap:nowrap}.bar button{flex:1;white-space:nowrap}#play{flex:2;background:#80ebcd;border-color:transparent;color:#093437}#reset{background:#ffffff10;color:white;border-color:#ffffff45}
+#charts{display:grid;grid-template-rows:auto 1fr auto 1fr;gap:4px}
+canvas{width:100%;height:183px;display:block}small,.legend{font-size:12px;color:#526b78}
+.legend{display:flex;align-items:center;gap:14px}.legend span:before{content:"";display:inline-block;width:18px;height:3px;background:#018377;margin-right:5px;vertical-align:middle}.legend span+span:before{width:7px;height:7px;border-radius:50%;background:#dc7621}
+select{padding:6px 10px;font-size:13px}.sub{border-top:1px solid #e1e9ed;padding-top:10px}
+#clock{font:bold 19px monospace}.controls,details,#challenge{margin-top:16px}.params{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin:15px 0 4px}
+label{font-size:13px;display:block}output{display:block;font-size:18px;font-weight:700;color:#086c64;margin-top:4px}
+input[type=range]{width:100%;margin:5px 0 0;accent-color:#008476;height:25px}
+#csv,#reveal{background:#0b7169;color:white;border-color:transparent}#csv{padding:9px 14px}
+#regime{font-weight:600;color:#00786d}summary{font-weight:700}details p{margin-top:12px}footer{padding:24px 0}
+input[type=number]{border:1px solid #bdcfd2;border-radius:7px;width:92px;padding:9px;font:inherit}#challenge{background:#fff9ea}#challenge .row{justify-content:flex-start;margin:12px 0}
+[hidden]{display:none!important}
+@media(max-width:910px){.params{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:37% minmax(0,1fr)}section{padding:14px}.bar button{padding:10px 6px}}
+@media(max-width:700px){.grid{grid-template-columns:100%;gap:10px}nav{min-height:48px;font-size:13px}.hero{margin:14px 0}.hero p{font-size:13px}.mode{width:100%}.mode button{flex:1;padding:6px}#rig{height:225px}.stage{padding:10px 14px}#tip{margin:0 0 8px}canvas{height:149px}.params{grid-template-columns:repeat(2,1fr);gap:10px 18px}#charts{grid-template-rows:auto auto auto auto}h2{font-size:15px}.controls .row{gap:5px}.legend{gap:8px}button,select{font-size:13px}#clock{font-size:16px}}
+</style></head>
+<body>
+<header><nav class="wrap"><span><svg width="36" height="26" viewBox="0 0 36 26"><rect width="36" height="26" rx="7" fill="#006d61"/><path d="M4 13Q8 -6 12 13T20 13T27 13T33 13" stroke="#87f8d3" stroke-width="2.4" fill="none"/></svg>물리 실험실　/　역학</span><a href="https://kimyoungjin06.github.io/agentic-visualization-lab/fit/">기존 데이터 피팅 ↗</a></nav></header>
+<main class="wrap">
+<div class="hero row"><div><h1>용수철 가상 실험실</h1><p>추를 잡아당겼다 놓으면 진동이 얼마나 오래 이어질까요?</p></div>
+<div class="mode"><button id="free" aria-pressed="true">자유 실험</button><button id="blind" aria-pressed="false">블라인드 실험</button></div></div>
+<div class="grid">
+<section class="stage">
+<div class="row"><span id="status" role="status">● 준비</span><span id="clock">0.00 / 8 s</span></div>
+<svg id="rig" viewBox="0 0 340 350" role="img" aria-label="위치 눈금과 수직 용수철, 댐퍼, 움직이는 추. 초기 변위 슬라이더로도 조절 가능">
+<defs>
+<linearGradient id="metal"><stop stop-color="#7692a6"/><stop offset=".32" stop-color="#eefbff"/><stop offset=".65" stop-color="#afc8d6"/><stop offset="1" stop-color="#627f92"/></linearGradient>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe09b"/><stop offset=".2" stop-color="#ffc15c"/><stop offset="1" stop-color="#ee922f"/></linearGradient>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#c2ecff" opacity=".09"/></pattern>
+</defs>
+<rect width="340" height="350" fill="url(#grid)"/>
+<g id="scale" font-size="12" fill="#bed2db"></g>
+<path d="M7 210H305" stroke="#8ce5cf" stroke-dasharray="5 5"/><text x="6" y="202" fill="#8ce5cf" font-size="12">평형</text>
+<rect x="65" y="7" width="190" height="12" fill="url(#metal)" rx="4"/><path d="M69 19H251" stroke="#031e2c" stroke-width="4"/>
+<path id="coil" fill="none" stroke="url(#metal)" stroke-linejoin="round" stroke-width="5"/>
+<rect id="rod" x="197" y="19" width="8" height="10" fill="url(#metal)"/>
+<g id="piston"><rect x="184" y="-81" width="34" height="55" rx="5" stroke="#92b5c7" stroke-width="2" fill="#345c70"/><rect x="190" y="-76" width="5" height="47" rx="2" fill="#6292a5"/><path d="M181 -76h40M181 -31h40" stroke="#b2d0da" stroke-width="5"/></g>
+<g id="mass">
+<rect x="91" y="-22" width="138" height="52" rx="10" fill="#081a25"/>
+<rect x="91" y="-26" width="138" height="52" rx="10" fill="url(#gold)" stroke="#ffe3a4"/>
+<path d="M99 -17h6m-6 34h6m110 0h6m-6 -34h6" stroke="#89571f" stroke-width="4" stroke-linecap="round"/>
+<text id="weight" x="160" y="6" font-size="19" text-anchor="middle" fill="#452d15" font-weight="bold"/>
+<path d="M244 -19v38m-6 -32l6 -6 6 6m-12 20l6 6 6 -6" stroke="#ffd388" stroke-width="2" fill="none"/>
+</g></svg>
+<div id="tip">추를 위아래로 끌어 놓거나 시작을 누르세요.</div>
+<div class="bar"><button id="play">▶　실험 시작</button><button id="reset">↺ 초기화</button></div>
+</section>
+<section id="charts">
+<div class="row"><h2>변위 <small>mm</small></h2><div class="legend"><span>이론</span><span>센서</span></div><b id="reading"></b></div>
+<canvas id="position" aria-label="시간별 이론 변위와 센서 측정점"></canvas>
+<div class="row sub"><select id="view" aria-label="보조 그래프"><option value="v">속도 (mm/s)</option><option value="a">가속도 (mm/s²)</option><option value="e">역학적 에너지 (mJ)</option><option value="phase">위상 공간 (x, v)</option></select><small id="derived"></small></div>
+<canvas id="other" aria-label="이론값 보조 그래프"></canvas>
+</section>
+</div>
+<section class="controls">
+<div class="row"><h2>실험 조건</h2><span id="regime"></span><div class="row"><small id="count"></small><button id="csv" disabled>↓ 센서 CSV</button></div></div>
+<div class="params">
+<label>질량 m<output id="mo"></output><input id="m" type="range" min=".5" max="3" value="1" step=".1" aria-label="질량 kg"></label>
+<label>강성 k<output id="ko"></output><input id="k" type="range" min="10" max="100" value="60" aria-label="강성 N/m"></label>
+<label>감쇠계수 b<output id="bo"></output><input id="b" type="range" min="0" max="40" value=".6" step=".1" aria-label="감쇠계수 N s/m"></label>
+<label>초기 변위<output id="xo"></output><input id="x" type="range" min="-10" max="10" value="8" step=".1" aria-label="초기 변위 mm"></label>
+<label>센서 잡음 σ<output id="no"></output><input id="n" type="range" min="0" max=".5" step=".01" value=".04" aria-label="센서 잡음 표준편차 mm"></label>
+</div>
+<div class="row"><div class="row"><label>샘플링 <select id="hz"><option>10</option><option selected>50</option><option>100</option></select> Hz</label>
+<label>시간 <select id="unit"><option>s</option><option>ms</option></select></label></div>
+<small id="note">아래쪽이 양의 방향입니다. 초기 속도는 0입니다.</small></div>
+</section>
+<section id="challenge" hidden><h2>미지의 용수철을 찾아보세요</h2>
+<p>질량은 1 kg입니다. 실험 후 CSV에서 같은 방향의 봉우리 간격 T와 높이 X₁, X₂를 구하세요. γ = ln(X₁/X₂)/T, b = 2mγ, k = m[(2π/T)² + γ²]입니다. T는 초로 환산하세요.</p>
+<div class="row"><label>k (N/m) <input id="guessK" type="number" step="any" min="0"></label><label>b (N·s/m) <input id="guessB" type="number" step="any" min="0"></label><button id="reveal" disabled>정답 확인</button><button id="new">새 문제</button></div><div id="answer" role="status"></div></section>
+<details><summary>왜 진동이 줄어들까요?　·　자동차 서스펜션</summary>
+<p>과속방지턱을 지난 차체를 한 개의 질량으로 단순화합니다. 용수철은 차체를 평형점으로 되돌리고, 댐퍼는 속도와 반대 방향으로 힘을 가해 역학적 에너지를 열로 바꿉니다. 이 실험은 도로의 입력이 끝난 뒤 정지 상태에서 놓은 자유진동을 다룹니다.</p>
+<p>m = 1 kg, k = 64 N/m로 맞추고 b를 0, 2, 16, 30 N·s/m로 바꿔 반복하세요. 임계감쇠 b = 2√(mk)보다 감쇠를 더 키우면 평형점에 더 빨리 도달할까요? 보조 그래프에서 에너지와 위상 공간도 비교하세요.</p></details>
+<details><summary>실험식과 데이터 읽는 법</summary>
+<p>중력이 포함된 평형점 기준으로 mx″ + bx′ + kx = 0을 풉니다. 감쇠비 ζ = b/(2√(mk))입니다. ζ &lt; 1일 때 γ = b/(2m), 감쇠 각진동수 ω = √(k/m − γ²)입니다. 장치 그림은 움직임을 확대해 보여줍니다.</p>
+<p>주황색 센서 값은 이론 변위에 평균 0, 표준편차 σ인 독립 정규 잡음을 더한 모의 측정값입니다. 보조 그래프는 이론값입니다. 위상 공간의 가로축은 변위, 세로축은 속도입니다. 역학적 에너지는 (mv² + kx²)/2입니다.</p>
+<p>8초 동안 센서는 일정한 시간 간격으로 측정합니다. CSV에는 시간과 변위만 저장합니다. 진동이 사라진 임계·과감쇠에는 감쇠 코사인 피팅을 적용할 수 없습니다. 초기화하면 현재 기록을 지우고 실험 조건은 유지합니다.</p></details>
+<footer class="row"><small>가상 실험 · 실제 측정값과 구분해 주세요.</small><a href="https://github.com/kimyoungjin06/agentic-research-lab/tree/main/projects/damped-oscillation">Python 분석 예제 ↗</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fields=['m','k','b','x','n','hz','unit'];
+const units=['kg','N/m','N·s/m','mm','mm'];
+let blind=false, secret, state='ready', elapsed=0, start, frame, samples=[], drag=null;
+let m,k,b,x0,hz,sigma,alpha,delta,omega0,unit;
+for(let i=-10;i<=10;i++){
+ const y=210+10*i;
+ $('scale').innerHTML+='<path stroke="#86a7b6" d="M280 '+y+'h'+(i%5?6:12)+'"/>';
+ if(!(i%5))$('scale').innerHTML+='<text x="297" y="'+(y+4)+'">'+i+'</text>';
+}
+$('scale').innerHTML+='<text x="280" y="92">mm</text>';
+function configure(){
+ m=blind?1:+$('m').value;k=blind?secret.k:+$('k').value;b=blind?secret.b:+$('b').value;
+ x0=+$('x').value;hz=+$('hz').value;sigma=+$('n').value;unit=$('unit').value;
+ alpha=b/(2*m);omega0=Math.sqrt(k/m);delta=k/m-alpha**2;
+ [m,k,b,x0,sigma].forEach((val,i)=>{
+  let id=fields[i], masked=blind&&(i===1||i===2);
+  $(id+'o').textContent=masked?'? '+units[i]:val.toFixed([1,0,1,1,2][i])+' '+units[i];
+  $(id).hidden=masked;
+ });
+ const type=!b?'무감쇠':Math.abs(delta)<1e-9?'임계감쇠':delta>0?'부족감쇠':'과감쇠';
+ $('regime').textContent=blind?'미지의 조건':type+'  ·  ζ = '+(alpha/omega0).toFixed(3);
+}
+// Displacement from static equilibrium, released from rest. mm, mm/s, mm/s².
+function motion(t){
+ let x,v;
+ if(Math.abs(delta)<1e-9){
+  const u=x0*Math.exp(-alpha*t);
+  x=u*(1+alpha*t);v=-u*alpha**2*t;
+ }else if(delta>0){
+  const w=Math.sqrt(delta),u=x0*Math.exp(-alpha*t),s=Math.sin(w*t)/w;
+  x=u*(Math.cos(w*t)+alpha*s);v=-u*(k/m)*s;
+ }else{
+  const q=Math.sqrt(-delta),r=-alpha+q,s=-alpha-q;
+  x=x0*(r*Math.exp(s*t)-s*Math.exp(r*t))/(2*q);
+  v=x0*r*s*(Math.exp(s*t)-Math.exp(r*t))/(2*q);
+ }
+ return {t,x,v,a:-(b*v+k*x)/m,e:(m*v*v+k*x*x)/2000};
+}
+function apparatus(x){
+ const y=210+10*x;
+ $('mass').setAttribute('transform','translate(0 '+y+')');
+ $('piston').setAttribute('transform','translate(0 '+y+')');
+ $('rod').setAttribute('height',y-96);
+ $('weight').textContent=m.toFixed(1)+' kg';
+ let d='M119 19V27';
+ for(let i=0;i<20;i++) d+=' L'+(i%2?140:98)+' '+(27+(i+.5)*(y-62)/20);
+ $('coil').setAttribute('d',d+' L119 '+(y-35)+'V'+(y-26));
+}
+function record(){
+ while(samples.length<=Math.round(8*hz)&&samples.length/hz<=elapsed+1e-10){
+  let t=samples.length/hz;
+  let noise=sigma*Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
+  samples.push([t,motion(t).x+noise]);
+ }
+}
+function graph(id,points,field,limit){
+ const canvas=$(id),w=canvas.clientWidth,h=canvas.clientHeight,d=devicePixelRatio;
+ if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+  canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+ }
+ const ctx=canvas.getContext('2d'),phase=field==='phase',energy=field==='e';
+ ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
+ const left=46,right=w-16,base=h-29;
+ const X=x=>left+(right-left)*(phase?(x+10)/20:x/8);
+ const Y=y=>base-(base-12)*(energy?y/limit:(1+y/limit)/2);
+ ctx.font='11px system-ui';ctx.fillStyle='#50697c';ctx.lineWidth=1;
+ function line(x,y,u,v,col){
+  ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();
+ }
+ ctx.textAlign='right';
+ for(let i=0;i<=4;i++){
+  const value=limit*(energy?i/4:i/2-1);
+  line(left,Y(value),right,Y(value),value?'#e2e9ed':'#a7bac2');
+  ctx.fillText(+value.toPrecision(3),left-6,Y(value)+4);
+ }
+ ctx.textAlign='center';
+ for(let i=0;i<=4;i++){
+  const x=phase?5*i-10:2*i;
+  line(X(x),12,X(x),base,phase&&!x?'#acc1cc':'#e2e9ed');
+  ctx.fillText(phase?x:unit==='s'?x:x*1000,X(x),base+14);
+ }
+ ctx.fillText(phase?'변위 (mm)':'시간 ('+unit+')',(left+right)/2,h-1);
+ const xy=p=>[X(phase?p.x:p.t),Y(phase?p.v:p[field])];
+ ctx.save();ctx.beginPath();ctx.rect(left-3,7,right-left+7,base);ctx.clip();
+ if(state==='ready'&&blind){ctx.restore();return}
+ if(state==='ready'&&!blind){
+  ctx.setLineDash([4,4]);ctx.strokeStyle='#8ba7af';
+ }else ctx.strokeStyle=field==='x'?'#00867a':'#3865b4';
+ ctx.lineWidth=2;ctx.beginPath();
+ for(const p of points)ctx.lineTo(...xy(p));
+ ctx.stroke();ctx.setLineDash([]);
+ if(field==='x'){
+  ctx.fillStyle='#e17c21';
+  for(const [t,x] of samples){ctx.beginPath();ctx.arc(X(t),Y(x),1.65,0,7);ctx.fill()}
+ }
+ const [u,v]=xy(points[state==='ready'?0:points.length-1]);
+ if(!phase)line(u,10,u,base,'#59768080');
+ ctx.fillStyle='#103d53';ctx.beginPath();ctx.arc(u,v,4,0,7);ctx.fill();ctx.restore();
+}
+function draw(){
+ const p=motion(elapsed),field=$('view').value;
+ const end=state==='ready'&&!blind?8:elapsed;
+ const points=Array.from({length:Math.ceil(end*100)},(_,i)=>motion(i/100));
+ points.push(motion(end));
+ apparatus(p.x);
+ graph('position',points,'x',12);
+ const bound=Math.max(1,Math.abs(x0));
+ const vmax=blind?100:Math.ceil(bound*omega0/10)*10;
+ graph('other',points,field,{v:vmax,phase:vmax,a:blind?1000:Math.ceil(bound*k/m/100)*100,e:blind?5:k*bound**2/1800}[field]);
+ $('clock').textContent=elapsed.toFixed(2)+' / 8 s';
+ $('count').textContent=samples.length+'개 기록';
+ $('reading').textContent=samples.length?samples.at(-1)[1].toFixed(2)+' mm':'초기 '+x0.toFixed(1)+' mm';
+ $('derived').textContent=state==='ready'?(blind?'실험 시작 후 표시':'점선 · 예상 궤적'):
+  field==='phase'?'세로축 속도 (mm/s)':p[field].toFixed(3)+({v:' mm/s',a:' mm/s²',e:' mJ'})[field];
+}
+function change(next){
+ state=next;
+ const ready=state==='ready',running=state==='running';
+ $('status').textContent='● '+({ready:'준비',running:'측정 중',paused:'일시정지',done:'측정 완료'})[state];
+ $('play').textContent=({ready:'▶　실험 시작',running:'Ⅱ　일시정지',paused:'▶　계속 측정',done:'↻　다시 실험'})[state];
+ fields.forEach((id,i)=>$(id).disabled=!ready||(blind&&i<3));
+ $('csv').disabled=running||samples.length<2;
+ $('reveal').disabled=state!=='done';
+ $('tip').textContent=ready?'추를 위아래로 끌어 놓거나 시작을 누르세요.':running?'실시간으로 변위를 기록하고 있습니다.':'초기화를 누르면 조건을 바꿀 수 있습니다.';
+ $('note').textContent=ready?'아래쪽이 양의 방향입니다. 초기 속도는 0입니다.':'초기화 전에 필요한 데이터를 저장하세요.';
+ draw();
+}
+function reset(){
+ cancelAnimationFrame(frame);drag=null;elapsed=0;samples=[];configure();
+ $('answer').textContent='';change('ready');
+}
+function tick(now){
+ elapsed=Math.min(8,Math.max(elapsed,(now-start)/1000));record();
+ if(elapsed>=8){change('done');return}
+ draw();frame=requestAnimationFrame(tick);
+}
+function play(){
+ if(state==='running'){cancelAnimationFrame(frame);change('paused');return}
+ if(state==='done')reset();
+ drag=null;start=performance.now()-elapsed*1000;record();change('running');
+ frame=requestAnimationFrame(tick);
+}
+$('play').onclick=play;$('reset').onclick=reset;
+fields.forEach(id=>$(id).oninput=reset);
+$('view').onchange=draw;
+function mode(on,fresh=false){
+ if(!fresh&&on===blind)return;
+ blind=on;
+ if(on){
+  secret={k:35+Math.floor(Math.random()*56),b:(4+Math.floor(Math.random()*9))/10};
+  $('guessK').value=$('guessB').value='';$('x').value=8;
+ }
+ $('challenge').hidden=!blind;
+ $('blind').setAttribute('aria-pressed',on);$('free').setAttribute('aria-pressed',!on);reset();
+}
+$('free').onclick=()=>mode(false);$('blind').onclick=()=>mode(true);$('new').onclick=()=>mode(true,true);
+$('reveal').onclick=()=>{
+ const gk=+$('guessK').value,gb=+$('guessB').value;
+ const err=(g,v)=>(Math.abs(g/v-1)*100).toFixed(1)+'%';
+ $('answer').textContent='실제 k = '+k+' N/m, b = '+b.toFixed(1)+' N·s/m'+
+ (gk>0&&gb>0?' · 상대오차 k '+err(gk,k)+', b '+err(gb,b):'');
+};
+const localY=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform($('rig').getScreenCTM().inverse()).y;
+$('mass').onpointerdown=e=>{
+ if(state!=='ready'||drag||e.button!==0)return;
+ $('mass').setPointerCapture(e.pointerId);drag={id:e.pointerId,offset:localY(e)-10*x0};
+};
+$('mass').onpointermove=e=>{
+ if(drag?.id!==e.pointerId)return;
+ $('x').value=(localY(e)-drag.offset)/10;configure();draw();
+};
+$('mass').onpointerup=e=>{if(drag?.id===e.pointerId)play()};
+$('mass').onpointercancel=()=>drag=null;
+$('csv').onclick=()=>{
+ const csv=['time_'+unit+',position_mm',...samples.map(([t,x])=>
+ (unit==='s'?t:Math.round(t*1000))+','+x.toFixed(9))].join('\n')+'\n';
+ const a=document.createElement('a');a.download='spring-'+unit+'.csv';
+ a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+reset();new ResizeObserver(draw).observe($('charts'));
+</script></body></html>
