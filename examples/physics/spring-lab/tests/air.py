@@ -24,7 +24,7 @@ with sync_playwright() as pw:
         p.evaluate("()=>{$('n').value=0;reset()}")
         assert p.evaluate("trajectory.map(p=>p.x)") == path
         p.click("#play")
-        assert p.is_disabled("#air")
+        assert p.is_enabled("#air")
         p.evaluate("start-=8100")
         p.wait_for_function("state==='done'")
         assert p.evaluate("samples.length===801 && samples.every(([t,x])=>x===motion(t).x)")
@@ -38,3 +38,25 @@ with sync_playwright() as pw:
         assert p.evaluate("motion(1).e>0 && linear(1).e===0")
         print(width,"OK")
         p.close()
+
+    # Reproduce changes during acquisition, after a pause and after completion.
+    p = browser.new_page(viewport=dict(width=390,height=844),has_touch=True)
+    p.set_content((Path(__file__).resolve().parents[1]/"index.html").read_text())
+    p.tap("#play")
+    p.wait_for_function("samples.length>10")
+    p.tap("#air")
+    assert p.evaluate("air && peak>10.5 && peak<10.6 && state==='running' && $('view').value==='diff'")
+    assert p.is_visible("#previous")
+    with p.expect_download() as ev:
+        p.click("#previous")
+    assert ev.value.suggested_filename == 'spring-s.csv'
+    assert len(ev.value.path().read_text().splitlines())>10
+    p.tap("#play")
+    p.tap("#air")
+    assert p.evaluate("!air && state==='ready' && $('view').value==='v'")
+    p.tap("#play")
+    p.evaluate("start-=8100")
+    p.wait_for_function("state==='done'")
+    p.tap("#air")
+    assert p.evaluate("air && state==='ready' && lastCSV.csv.trim().split('\\n').length===402")
+    p.close()
