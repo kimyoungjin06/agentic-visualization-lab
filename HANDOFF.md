@@ -19,3 +19,7 @@
 ## 실험실 텍스트 스타일
 
 두 실습은 examples/physics/type의 공통 서체와 CSS를 사용한다. 320, 390, 768, 1024, 1280px에서 글꼴 로딩과 가로 넘침을 확인했다. 배포 경로는 type/README.md를 따른다.
+
+## 수식과 강조
+
+본문용 Pretendard 원본과 KaTeX를 자체 호스팅한다. 두 화면의 수식 17개는 320~1280px에서 확인했다. 수식 수정과 배포 시 examples/physics/type/README.md를 참조한다.

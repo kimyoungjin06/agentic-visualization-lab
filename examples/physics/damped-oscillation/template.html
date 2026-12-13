@@ -22,10 +22,13 @@ strong{display:block;font-size:clamp(16px,2vw,23px);font-variant-numeric:tabular
 details{margin-top:16px;padding:16px 22px}summary{font-weight:700}details p{margin-bottom:6px}footer{margin-top:20px;font-size:13px}#prompt{color:#d5e5ef;font-size:14px;margin-bottom:0}
 @media(max-width:830px){main{grid-template-columns:1fr}article,aside{padding:15px}canvas{height:240px}.stats div{padding-left:6px}small{font-size:11px}.keys{gap:7px;font-size:12px}header{font-size:12px}.row{gap:5px}h1{margin-top:18px}p{font-size:14px}}
 </style>
+<link rel="stylesheet" href="../type/math/katex.min.css">
 <link rel="stylesheet" href="../type/lab.css">
+<script defer src="../type/math/katex.min.js"></script>
+<script defer src="../type/equations.js"></script>
 <header><span><svg width="36" height="26" viewBox="0 0 36 26"><rect width="36" height="26" rx="7" fill="#0050ad"/><path d="M4 13Q8 -6 12 13T20 13T27 13T33 13" stroke="#9be5ff" stroke-width="2.4" fill="none"/></svg><span class="wordmark">ERICA</span>　<span class="brand">물리 실험실</span></span><a href="https://kimyoungjin06.github.io/agentic-visualization-lab/">용수철 실험 ↗</a></header>
 <div class="intro"><div class="eyebrow"><b>LAB 02</b> 감쇠진동 데이터 피팅</div><h1>진폭은 언제 절반이 될까요?</h1>
-<p>감쇠율을 두 배로 바꿔 보세요. 진폭 반감기와 진동 주기 중 무엇이 달라지나요?</p></div>
+<p>감쇠율을 <b>두 배</b>로 바꿔 보세요. 진폭 반감기와 진동 주기 중 무엇이 달라지나요?</p></div>
 <main>
 <article><div class="row"><h2>감쇠진동</h2><small>합성 관측값 401개 · 0–8초</small></div>
 <div class="keys"><span><b style="color:#005bd4">━</b> <span id="kind">적합 곡선</span></span><label><input type="checkbox" checked id="dots"> 관측점</label><label><input type="checkbox" checked id="env"> <b style="color:#bc591e">┄</b> 포락선</label></div>
@@ -44,10 +47,18 @@ details{margin-top:16px;padding:16px 22px}summary{font-weight:700}details p{marg
 <small>초기 진폭 8.00 mm · 위상 0.10 rad</small>
 <p id="prompt"></p></aside></main>
 <details><summary><span>원리 이해</span>감쇠율과 반감기는 어떤 관계일까요?</summary>
-<p><span class="formula">x(t) = c + A exp(−γt) cos(2πft + φ)</span> 주황색 점선은 평형 위치 c에서 양쪽으로 A exp(−γt)만큼 떨어진 포락선입니다. 진폭이 절반이 되는 시간은 ln(2)/γ이고 주기는 1/f입니다. 이 실험에서는 감쇠된 진동수 f와 γ를 독립적으로 조절합니다.</p>
-<p>‘2배’는 적합 감쇠율의 두 배입니다. ‘적합값’은 두 변수를 복원합니다. 화면에는 반올림한 값을 표시하고 적합값 계산에는 원래 정밀도를 사용합니다. RMSE는 관측점과 현재 곡선 사이 차이의 제곱평균제곱근입니다.</p></details>
+<p>파란 곡선은 시간에 따른 위치입니다. 주황색 점선은 평형 위치를 중심으로 진폭이 줄어드는 모습을 나타내는 <b>포락선</b>입니다.</p><div class="math-block"><h3>감쇠진동과 포락선</h3>
+<div class="equation wide">x(t)=c+A e^{-\gamma t}\cos(2\pi f t+\phi)</div>
+<div class="equation">x_{\pm}(t)=c\pm A e^{-\gamma t}</div>
+</div><p>이 실습에서는 감쇠율과 진동수를 독립적으로 조절합니다. 진동수를 고정하고 감쇠율을 두 배로 키우면 <b>진폭 반감기는 절반</b>이 되고 <b>주기는 그대로</b>입니다.</p><div class="math-block"><h3>진폭 반감기와 진동 주기</h3>
+<div class="equation">t_{1/2}=\frac{\ln 2}{\gamma}\quad(\gamma>0)</div>
+<div class="equation">T=\frac{1}{f}</div>
+</div>
+<p><b>2배</b>는 적합 감쇠율의 두 배를 적용합니다. <b>적합값</b>을 누르면 두 변수가 모두 복원됩니다. 계산에는 반올림 전 값을 사용합니다.</p><p>RMSE는 관측값과 곡선 사이의 오차를 나타냅니다. 같은 관측점에서 비교할 때 값이 작을수록 곡선이 데이터에 더 가깝습니다.</p><div class="math-block"><h3>평균 제곱 오차의 제곱근</h3>
+<div class="equation">\mathrm{RMSE}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(x_i-\hat{x}_i)^2}</div>
+</div></details>
 <details><summary><span>심화 탐구</span>데이터만으로 수식을 찾을 수 있을까요?</summary>
-<p>이 페이지는 감쇠진동 식을 정해 놓고 계수를 바꿉니다. Roger Guimerà 연구팀의 <a href="https://doi.org/10.1126/sciadv.aav6971">Bayesian Machine Scientist</a>는 수식의 구조까지 탐색합니다. 데이터에 잘 맞는 정도와 수식의 사전확률을 함께 고려합니다.</p>
+<p>이 페이지는 감쇠진동 식을 정해 놓고 계수를 바꿉니다. Roger Guimerà 연구팀의 <a href="https://doi.org/10.1126/sciadv.aav6971">Bayesian Machine Scientist</a>는 <b>수식의 구조</b>까지 탐색합니다. 데이터에 잘 맞는 정도와 수식의 사전확률을 함께 고려합니다.</p>
 <p>새 실험의 진폭이 지수적으로 줄어들까요? 앞부분에서 후보식을 찾고 뒷부분의 예측 오차를 비교해 보세요. 시간 단위와 진폭의 정의도 확인하세요. 이 페이지의 곡선은 비선형 최소제곱법으로 구했습니다.</p></details>
 <footer><a href="https://github.com/kimyoungjin06/agentic-research-lab/tree/REVISION/projects/damped-oscillation">연구 데이터 ↗</a><a id="csv" download="oscillation.csv">관측값 CSV 다운로드 ↓</a></footer>
 <script>
@@ -77,7 +88,7 @@ function draw(){
   ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);
   points.forEach(([x,y])=>ctx.lineTo(x,y));ctx.stroke();
  }
- ctx.font='520 13px LabSans, system-ui';ctx.fillStyle='#52647a';ctx.fillText('위치 (mm)',0,14);
+ ctx.font='520 13px Pretendard, system-ui';ctx.fillStyle='#52647a';ctx.fillText('위치 (mm)',0,14);
  ctx.textAlign='right';
  for(let y=-8;y<=8;y+=4){
   line([[30,Y(y)],[X(8),Y(y)]],y?'#e1e8ef':'#a7b5bf');

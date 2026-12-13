@@ -1,5 +1,5 @@
-@font-face{font-family:LabSans;src:url("lab.woff2") format("woff2");font-weight:100 900;font-display:swap}
-:root{--sans:LabSans,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--muted:#445b7b;--accent:#114fbf}
+@font-face{font-family:Pretendard;src:url("PretendardVariable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--sans:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--muted:#445b7b;--accent:#114fbf}
 body,button,select,input,aside output,#clock,.eyebrow,#windRead{font-family:var(--sans)}
 body{font-size:16px;letter-spacing:-.015em;line-height:1.58;text-rendering:optimizeLegibility;overflow-wrap:anywhere}
 h1,h2,p,summary{text-wrap:pretty}
@@ -34,7 +34,6 @@ details[open] summary:after{content:"−"}
 summary span{font-size:14px;font-weight:660;color:var(--accent);min-width:4.4em;letter-spacing:0}
 details p,#challenge p{font-size:16px;line-height:1.82;color:#314866;max-width:48em}
 details p{margin:0 24px 16px}details p:last-child{margin-bottom:24px}
-.formula{display:block;max-width:max-content;border-left:3px solid #316de3;background:#edf4ff;color:#11386f;font:italic 1.18em/1.5 Georgia,serif;padding:8px 16px;margin:0 0 14px;letter-spacing:0}
 #prompt{font-size:15px}aside button{font-size:14px}
 @media(max-width:1000px){
  .params output,.stats strong,aside output{font-size:22px}
@@ -62,7 +61,6 @@ details p{margin:0 24px 16px}details p:last-child{margin-bottom:24px}
  summary span{grid-column:1;font-size:13px}
  summary:after{grid-column:2;grid-row:1/3}
  details p{margin:0 16px 15px;font-size:15px}
- .formula{font-size:1.04em;padding:8px 10px}
 }
 @media(max-width:380px){
  #peak,.stats strong{font-size:16px}
@@ -78,6 +76,27 @@ body>header:has(.wordmark) svg{margin-right:6px}
 #derived.caption{color:var(--muted);font-size:14px;font-weight:550}
 @media(max-width:380px){
  .intro h1{font-size:26px}
- .formula{font-size:14px;padding:8px}
  body>header:has(.wordmark)>a{font-size:13px}
+}
+
+/* Body 400, emphasis 720, primary readings 820, title 900. */
+body{font-weight:400}
+h1{font-weight:900;letter-spacing:-.045em}
+h2,nav strong,.wordmark{font-weight:820}
+summary,#play,.eyebrow b{font-weight:760}
+.hero p b,.intro p b,details p b,#challenge p b{color:#10366b;font-weight:740}
+.params output,.stats strong,aside output,#reading,#derived:not(.caption),#peak{font-weight:820}
+.stats #half,#peak{color:#084fc8;font-weight:900}
+.unit,.caption{font-weight:540}
+.math-block{margin:0 24px 20px;background:#f2f6ff;border-radius:12px;padding:16px 12px;color:#112f59}
+#challenge .math-block{margin:14px 0}
+.math-block h3{font-size:14px;font-weight:760;color:#104fae;text-align:center;margin:0 0 9px}
+.equation{overflow-x:auto;overflow-y:hidden;font-size:18px;letter-spacing:normal;line-height:1.5;text-align:center}
+.equation+.equation{margin-top:8px}
+.equation .katex-display{margin:.28em 0}
+.equation .katex-display>.katex{width:max-content;margin:auto}
+@media(max-width:600px){
+ .math-block{margin:0 12px 16px;padding:12px 4px}
+ .equation{font-size:clamp(14px,4.15vw,17px)}
+ .equation.wide{font-size:clamp(12px,3.85vw,17px)}
 }
