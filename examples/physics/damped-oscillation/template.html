@@ -2,19 +2,19 @@
 <html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>감쇠진동 실험실 · 진폭과 주기</title>
 <style>
-*{box-sizing:border-box}body{background:#f4f6f8;color:#162943;margin:auto;max-width:1180px;padding:0 4% 40px;font:15px/1.65 system-ui,sans-serif;word-break:keep-all}
+*{box-sizing:border-box}body{background:#f0f5fc;color:#102850;margin:auto;max-width:1180px;padding:0 4% 40px;font:15px/1.65 system-ui,sans-serif;word-break:keep-all}
 header,.row,footer,.keys{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 header{border-bottom:1px solid #d1dae3;padding:20px 0;font-size:13px;font-weight:650}
-svg{vertical-align:middle;margin-right:9px}a{color:#126661;text-underline-offset:4px}
+svg{vertical-align:middle;margin-right:9px}a{color:#064da5;text-underline-offset:4px}
 h1{font-size:clamp(28px,4vw,43px);letter-spacing:-.05em;margin:28px 0 0;line-height:1.35}p{margin:8px 0 22px;color:#495e75}
 main{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:18px}
 article,aside,details{border:1px solid #dae1e9;border-radius:18px;padding:22px;background:white}
-aside{background:#112b43;color:#fff;border:0}h2{font-size:18px;margin:0}button,input,summary,label{cursor:pointer}button{font:inherit;font-size:13px;font-weight:650;border-radius:9px;padding:9px 13px;background:#26445e;color:white;border:1px solid #52687b}button:hover,button[aria-pressed=true]{background:#88eed6;color:#112b43}
-input{accent-color:#0a8176;vertical-align:middle}input[type=range]{width:100%;margin:12px 0 0;accent-color:#83ead3;height:26px}
+aside{background:#06265b;color:#fff;border:0}h2{font-size:18px;margin:0}button,input,summary,label{cursor:pointer}button{font:inherit;font-size:13px;font-weight:650;border-radius:9px;padding:9px 13px;background:#26445e;color:white;border:1px solid #52687b}button:hover,button[aria-pressed=true]{background:#96ddff;color:#06265b}
+input{accent-color:#005bd4;vertical-align:middle}input[type=range]{width:100%;margin:12px 0 0;accent-color:#91dfff;height:26px}
 canvas{display:block;width:100%;height:309px}
 .keys{justify-content:flex-start;font-size:13px;gap:14px;margin:12px 0;color:#425b73}
 .keys b{font-size:19px;vertical-align:middle}
-small{font-size:12px;color:#536780}aside small{color:#c0d1df}aside output{color:#83ead3;font:600 21px monospace}aside .row{margin:14px 0}aside .row.scale{margin:0 0 18px}
+small{font-size:12px;color:#536780}aside small{color:#c0d1df}aside output{color:#91dfff;font:600 21px monospace}aside .row{margin:14px 0}aside .row.scale{margin:0 0 18px}
 hr{margin:22px 0;border:0;border-top:1px solid #36536a}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #dee4ed;padding-top:16px;margin-top:12px}
 .stats div{padding-left:12px;border-left:1px solid #dee4ed}.stats div:first-child{padding:0;border:0}
@@ -22,12 +22,12 @@ strong{display:block;font-size:clamp(16px,2vw,23px);font-variant-numeric:tabular
 details{margin-top:16px;padding:16px 22px}summary{font-weight:700}details p{margin-bottom:6px}footer{margin-top:20px;font-size:13px}#prompt{color:#d5e5ef;font-size:14px;margin-bottom:0}
 @media(max-width:830px){main{grid-template-columns:1fr}article,aside{padding:15px}canvas{height:240px}.stats div{padding-left:6px}small{font-size:11px}.keys{gap:7px;font-size:12px}header{font-size:12px}.row{gap:5px}h1{margin-top:18px}p{font-size:14px}}
 </style>
-<header><span><svg width="38" height="25" viewBox="0 0 38 25" aria-hidden="true"><path d="M1 13 Q5 -9 10 13 T19 13 T28 13 T37 13" fill="none" stroke="#008779" stroke-width="2.8"/></svg>물리 실험실　/　01</span><a href="https://github.com/kimyoungjin06/agentic-research-lab/tree/REVISION/projects/damped-oscillation">연구 데이터 ↗</a></header>
+<header><span><svg width="38" height="25" viewBox="0 0 38 25" aria-hidden="true"><path d="M1 13 Q5 -9 10 13 T19 13 T28 13 T37 13" fill="none" stroke="#005bd4" stroke-width="2.8"/></svg>ERICA　/　감쇠진동</span><a href="https://github.com/kimyoungjin06/agentic-research-lab/tree/REVISION/projects/damped-oscillation">연구 데이터 ↗</a><a href="https://kimyoungjin06.github.io/agentic-visualization-lab/">용수철 실험실 ↗</a></header>
 <h1>진폭이 절반이 되는 시간은?</h1>
 <p>감쇠율을 두 배로 바꿔 보세요. 파동의 높이와 봉우리 사이의 간격 중 무엇이 달라질까요?</p>
 <main>
 <article><div class="row"><h2>감쇠진동</h2><small>합성 관측값 401개 · 0–8초</small></div>
-<div class="keys"><span><b style="color:#008378">━</b> <span id="kind">적합 곡선</span></span><label><input type="checkbox" checked id="dots"> 관측점</label><label><input type="checkbox" checked id="env"> <b style="color:#bc591e">┄</b> 포락선</label></div>
+<div class="keys"><span><b style="color:#005bd4">━</b> <span id="kind">적합 곡선</span></span><label><input type="checkbox" checked id="dots"> 관측점</label><label><input type="checkbox" checked id="env"> <b style="color:#bc591e">┄</b> 포락선</label></div>
 <canvas id="graph" role="img" aria-label="시간에 따른 위치와 진폭 포락선"></canvas>
 <div class="stats" aria-live="polite"><div><small>진폭 반감기</small><strong id="half"></strong></div><div><small>진동 주기</small><strong id="period"></strong></div><div><small>오차 RMSE</small><strong id="error"></strong></div></div>
 </article>
@@ -83,7 +83,7 @@ function draw(){
  }
  const curve=fn=>Array.from({length:1001},(_,i)=>[X(i*.008),Y(fn(i*.008))]);
  if($('env').checked)for(let sign of [-1,1])line(curve(t=>c+sign*amp(t)),'#c05b22',1.6,[5,4]);
- line(curve(pos),'#008378',2.4);
+ line(curve(pos),'#005bd4',2.4);
  const T=Math.LN2/rate;
  if(T<=8){
   const x=X(T),y=Y(c+A/2);

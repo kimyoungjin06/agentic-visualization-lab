@@ -7,3 +7,7 @@
 ## 용수철 실험실
 
 [실습 절차](examples/physics/spring-lab/README.md). gh-pages 루트에는 spring-lab/index.html, fit/에는 기존 damped-oscillation/index.html을 둔다. 320, 390, 1280px 검사와 연구용 read/fit 연동을 확인했다. 다음에는 실제 수업에서 확보한 익명 피드백으로 초기 조건을 조정한다.
+
+## 공기저항과 화면 색상
+
+자유 실험에만 정지 공기의 항력과 반복 가능한 수직 바람을 추가했다. 두 화면의 남색과 파란색은 ERICA에서 착안한 교육용 팔레트다. 두 tests/check.py와 spring-lab/tests/air.py를 3개 너비에서 검증했다. 다음에는 실제 장치와 비교하려면 유효 항력 면적과 기류부터 측정한다.
