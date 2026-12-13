@@ -1,0 +1,12 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>연구실 위키 지도</title>
+<style>@font-face{font-family:Pretendard;src:url(https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2);font-weight:100 900;font-display:swap}
+body{max-width:900px;margin:7vh auto;padding:0 5vw;color:#0a283d;font:19px/1.65 Pretendard,system-ui;word-break:keep-all}h1{font-size:clamp(30px,5vw,52px);font-weight:400;line-height:1.28}strong{font-weight:900}a,small{color:#075ba9}nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:48px 0}button{font:inherit;color:inherit;background:white;border:1px solid #aac5db;border-radius:8px;padding:9px 16px;cursor:pointer}button[aria-pressed=true]{background:#075ba9;color:white;font-weight:800}article{border-top:1px solid #aac5db;padding:14px 0}h2{font-size:23px}p{white-space:pre-line}</style>
+<small>ERICA　 /　 LAB WIKI</small><h1>이 결론의 <strong>근거는 어디에</strong> 있나요?</h1>
+<nav><button>감쇠진동 실험</button> → <button>분석 지침</button> → <button>기록 관리</button></nav>
+<article><h2></h2><p></p><a>원문 열기</a></article><a href="rag.html">검색 결과로 답변 검증하기 →</a>
+<script>
+const docs=[["index", "\n- [분석 지침](protocol.md)\n- [기록 관리](records.md)\n"], ["protocol", "\nA1 시간 단위\ntime_s는 초다. time_ms는 1,000으로 나눠 초로 환산한다. 시간 단위가 불명확하면 해당 파일만 HOLD로 기록하고 수치는 비운다. 장비 담당자에게 원래 단위를 묻는다.\n\nA2 이상치 처리\n주 분석에 모든 유효 관측을 포함한다. 절대 잔차가 가장 큰 한 점을 제외한 보조 적합으로 감쇠율 차이를 제시한다. 이 실습에서 최대 절대 잔차가 1 mm를 넘으면 REVIEW로 기록한다.\n\nA3 결측값 처리\n임의로 채우지 않는다. 결측 행 수와 비율을 남긴다. 결측이 전체의 1% 이하면 유효한 쌍으로 분석한다. 1%를 넘으면 REVIEW로 기록한다.\n\nA4 모델 점검\n단일 감쇠진동 적합의 잔차 RMS가 0.15 mm를 초과하면 REVIEW로 기록한다. 잔차 그래프와 주파수 성분으로 한 점의 영향인지, 반복 패턴인지 확인한다. 다른 모델을 채택할 때는 연구자와 상의한다. 다른 문제가 없으면 OK다. 임계값은 이번 합성 실습에서만 적용한다.\n\nA5 원본 보존\n분석 전후 원본 파일의 SHA-256을 비교한다. 장비 정보가 필요한 경우 근거 문서를 확인한다.\n\n[작업 기록 관리](records.md)\n"], ["records", "\n추정값과 실행 중 발생한 문제는 runs와 outputs에서 관리한다. 재현된 절차는 Skill로 정리한다. 새로운 판단 규칙은 근거를 갖춘 경우에만 위키에 반영한다. [분석 지침](protocol.md)\n"]]
+const buttons=[...document.querySelectorAll('button')]
+buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(a=>a.setAttribute('aria-pressed',a===b));document.querySelector('h2').textContent=b.textContent;document.querySelector('p').textContent=docs[i][1];document.querySelector('article a').href='../lab/wiki/'+docs[i][0]+'.md'})
+buttons[0].click()
+</script></html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>감쇠율과 반감기 실험</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f4f5fb;color:#202441;word-break:keep-all}
+main{width:min(1080px,92%);margin:clamp(24px,6vh,76px) auto}
+h1{font-size:clamp(29px,4vw,44px);letter-spacing:-.055em;margin:12px 0}
+p{line-height:1.65;margin:8px 0;color:#555e78}
+header{margin-bottom:28px}
+small{font-weight:bold;color:#5544c0;letter-spacing:.06em}
+section{display:grid;grid-template-columns:310px 1fr;gap:18px}
+aside,article{background:white;border:1px solid #e0e2ef;border-radius:22px;padding:26px;min-width:0}
+h2,label{font-size:18px;font-weight:bold;letter-spacing:-.03em;margin:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+button{cursor:pointer;border:1px solid #d8dae9;border-radius:9px;padding:8px 12px;color:#474d68;background:white;font:inherit;font-size:14px}
+button:hover{background:#f0eefe}
+output{font-size:39px;font-weight:750;letter-spacing:-.04em;display:block;margin-top:18px;font-variant-numeric:tabular-nums}
+output span{font-size:20px}
+input{margin:12px 0 0;width:100%;height:32px;accent-color:#5946ca;cursor:pointer}
+.limits{font-size:13px;color:#626881}
+.result{background:#f0edff;border-radius:16px;padding:19px;margin:26px 0 12px;color:#4431b0}
+.result output{margin:6px 0 12px}
+.result div{font-size:16px}
+#formula{font-size:15px}
+aside p{font-size:15px}
+svg{display:block;width:100%;font-family:inherit;overflow:visible;margin:16px 0 0}
+article p{font-size:15px;text-align:center}
+footer{margin:22px 4px;line-height:1.7;color:#484e68}
+footer b{color:#5040b4;margin-right:12px}
+@media(max-width:820px){section{grid-template-columns:1fr}aside,article{padding:20px}.result{margin-top:14px;padding:14px}.result output{font-size:32px;margin:0}.result{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}#formula{width:100%}header{margin-bottom:16px}output{margin-top:8px;font-size:32px}}
+</style>
+<main>
+<header>
+<small>물리 실험  /  지수 감쇠</small>
+<h1>절반이 되기까지 얼마나 걸릴까?</h1>
+<p>감쇠율을 조절해 처음 양의 50%가 남는 시간을 찾아보세요. 이 시간이 반감기입니다.</p>
+</header>
+<section>
+<aside>
+<div class="row"><label for="rate">감쇠율 γ</label><button id="reset">처음으로</button></div>
+<output id="value" for="rate"></output>
+<input id="rate" type="range" min="0.05" max="1" step="0.01" value="0.30" aria-describedby="units">
+<div class="row limits" id="units"><span>0.05 s⁻¹</span><span>1.00 s⁻¹</span></div>
+<div class="result">
+<h2>반감기 t<sub>½</sub></h2>
+<output id="half" for="rate" aria-live="polite"></output>
+<div id="formula"></div>
+</div>
+<p>반감기 = ln(2) ÷ 감쇠율</p>
+<p>감쇠율이 클수록 더 빨리 줄어들어 반감기가 짧아집니다.</p>
+</aside>
+<article>
+<div class="row"><h2>시간에 따라 남은 양</h2><small>N(t) = N₀ e<sup>−γt</sup></small></div>
+<svg id="plot" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+<p id="reading"></p><p style="font-size:13px">반감기에 따라 시간 축의 범위가 10초, 20초, 40초로 바뀝니다.</p>
+</article>
+</section>
+<footer><b>직접 확인해 보세요</b>감쇠율을 0.30 s⁻¹에서 0.60 s⁻¹로 두 배 높이면 반감기는 어떻게 달라질까요?</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),rate=el('rate'),plot=el('plot');
+function draw(){
+ const g=Number(rate.value),h=Math.LN2/g,s=g.toFixed(2),t=h.toFixed(2);
+ el('value').innerHTML=s+' <span>s⁻¹</span>';
+ rate.setAttribute('aria-valuetext',s+' 매초');
+ el('half').innerHTML=t+' <span>초</span>';
+ el('formula').textContent='ln(2) ÷ '+s+' ≈ '+t+'초';
+ el('reading').textContent='약 '+t+'초 후에는 50%, 약 '+(2*h).toFixed(2)+'초 후에는 25%가 남아요.';
+ plot.setAttribute('aria-label','감쇠율 '+s+'일 때 '+t+'초에 처음 양의 절반이 남는 지수 감쇠 그래프');
+ const W=Math.max(330,Math.round(plot.clientWidth)),H=W<460?298:338,L=42,R=W-14,T=36,B=H-60;
+ const end=h<=3?10:h<=6?20:40,x=a=>L+a/end*(R-L),y=a=>B-a*(B-T),cx=x(h),cy=y(.5);
+ plot.setAttribute('viewBox','0 0 '+W+' '+H);
+ const label=(a,b,v,anchor='middle',color='#59617a')=>'<text x="'+a+'" y="'+b+'" fill="'+color+'" text-anchor="'+anchor+'" font-size="13">'+v+'</text>';
+ let html='<defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#7860ee" stop-opacity=".23"/><stop offset="1" stop-color="#7860ee" stop-opacity=".02"/></linearGradient></defs>';
+ html+=label(0,15,'남은 양 (%)','start')+label(R,H-8,'시간 (초)','end');
+ for(let i=0;i<=4;i++){
+ const b=y(i/4);
+ html+='<path d="M'+L+' '+b+'H'+R+'" stroke="#dfe1ed"/>'+label(L-10,b+5,i*25,'end',i===2?'#af410a':'#59617a');
+ }
+ for(let i=0;i<=5;i++){
+ const a=x(end*i/5);
+ html+='<path d="M'+a+' '+T+'V'+B+'" stroke="#e9ebf4"/>'+label(a,B+19,end*i/5);
+ }
+ let d='M'+L+' '+T;
+ for(let i=1;i<=360;i++){const a=end*i/360;d+='L'+x(a)+' '+y(Math.exp(-g*a))}
+ html+='<path d="'+d+'V'+B+'H'+L+'Z" fill="url(#shade)"/><path d="'+d+'" stroke="#5843d1" fill="none" stroke-width="3.5"/>';
+ html+='<path d="M'+L+' '+cy+'H'+R+'M'+cx+' '+cy+'V'+B+'" stroke="#ce570e" stroke-width="1.8" stroke-dasharray="5 4"/><circle cx="'+cx+'" cy="'+cy+'" r="6.5" fill="#d55408" stroke="white" stroke-width="2"/>';
+ html+='<rect x="'+(cx+9)+'" y="'+(cy-41)+'" width="119" height="31" rx="8" fill="#ffebda"/>'+label(cx+68,cy-21,'반감기 '+t+'초','middle','#923608');
+ plot.innerHTML=html;
+}
+rate.addEventListener('input',draw);
+el('reset').onclick=()=>{rate.value='0.30';draw()};
+window.addEventListener('resize',draw);draw();
+</script>
+</html>

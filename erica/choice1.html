@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>진폭은 언제 절반이 될까요? | ERICA 물리 실험실</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f5fc;color:#0b2853;font:500 16px/1.55 Pretendard,"Noto Sans CJK KR",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}main{width:min(1080px,94%);margin:auto}header,.row,.buttons,.brand{display:flex;align-items:center;justify-content:space-between;gap:8px}header{height:64px;border-bottom:1px solid #cfdbea;color:#415778;font-size:14px}.brand b{color:#064298;font-size:20px;letter-spacing:-.8px}.tag,summary span{color:#0455cf;font-weight:800;font-size:13px}.tag{margin-top:24px}h1{font-size:clamp(27px,4vw,41px);letter-spacing:-.055em;margin:4px 0 3px;line-height:1.35}p{margin:8px 0 22px;color:#425d80}b{font-weight:800}article{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}section,aside,details{background:white;border-radius:18px;padding:22px;border:1px solid #d6e1ee;min-width:0}aside{background:#09295b;color:white;border:none}h2{font-size:20px;letter-spacing:-.04em;margin:0}.legend,small,footer{font-size:13px;color:#4c6483}.legend{display:flex;flex-wrap:wrap;gap:16px;margin:14px 0}.legend span:before{display:inline-block;content:"";width:22px;border-top:3px solid #045de7;vertical-align:middle;margin-right:5px}.legend span+span:before{border-top:2px dashed #c04b05}#plot{width:100%;height:280px;display:block}.stats{border-top:1px solid #dce4ee;display:grid;grid-template-columns:1.1fr 1fr 1fr;padding-top:14px;margin-top:12px;color:#425d80;font-size:14px}.stats div+div{border-left:1px solid #dce4ee;padding-left:14px}.stats strong{display:block;color:#102d59;font-size:23px}.stats div:first-child strong{color:#0455cf;font-weight:900}button{cursor:pointer;background:#234668;border:1px solid #53718f;color:white;padding:9px 12px;min-height:42px;font-size:14px;font-family:inherit;font-weight:bold;border-radius:9px}button:hover{filter:brightness(1.15)}:focus-visible{outline:3px solid #f39625;outline-offset:2px}button[aria-pressed=true],#play{background:#96dfff;color:#082855}aside .row{font-size:15px}aside small{color:#c2d6ed}hr{margin:20px 0;border:0;border-top:1px solid #36557c}output{color:#94deff;font-size:26px;font-weight:800}input{width:100%;margin:12px 0 0;accent-color:#8cdfff;height:30px;cursor:pointer}.buttons{margin-top:17px}aside p{color:#d6eaff;font-size:14px;margin:10px 0 0}details{margin-top:15px}summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;gap:16px}summary:after{content:"+";margin-left:auto;color:#155297;font-size:19px}details[open] summary:after{content:"−"}details p{margin-bottom:4px}math{font-size:21px}footer{margin:15px 0 30px}#play{flex:1}#hint{min-height:42px}
+@media(max-width:850px){article{grid-template-columns:1fr}aside{grid-row:1;display:grid;grid-template-columns:1fr 1fr;column-gap:26px}aside>.row{grid-column:1/-1;margin-bottom:12px}hr{display:none}.buttons{margin-top:10px}}
+@media(max-width:570px){aside{display:block}aside,section,details{padding:14px}header{height:50px}header>small{display:none}.tag{margin-top:14px}.stats strong{font-size:16px}.stats{font-size:12px}.stats div+div{padding-left:6px}.legend{gap:10px;font-size:12px}#plot{height:230px}summary{gap:8px;font-size:14px}summary span{flex-shrink:0}p{font-size:14px;margin-bottom:14px}.row{flex-wrap:wrap}aside p{margin-top:6px}#hint{min-height:0}button{padding:7px 10px}h2{font-size:18px}}
+</style>
+<main>
+<header><div class="brand"><svg width="36" height="26" viewBox="0 0 36 26" aria-hidden="true"><rect width="36" height="26" rx="7" fill="#0752ab"/><path d="M2 13Q6 -8 10 13T18 13T26 13T34 13" fill="none" stroke="#9be6ff" stroke-width="2"/></svg><b>ERICA</b> 물리 실험실</div><small>감쇠진동 실험</small></header>
+<div class="tag">LAB 02　│　감쇠율과 반감기</div>
+<h1>진폭은 언제 절반이 될까요?</h1>
+<p>감쇠율을 <b>두 배</b>로 높이면 반감기는 어떻게 될까요? 먼저 예상한 뒤 ‘2배’를 눌러 확인하세요.</p>
+<article>
+<section>
+<div class="row"><h2>감쇠진동</h2><small>모델 계산값 · 0~8초</small></div>
+<div class="legend"><span>위치</span><span>진폭 포락선</span></div>
+<svg id="plot" role="img" aria-label="시간에 따른 위치와 진폭 포락선"></svg>
+<div class="stats"><div>진폭 반감기<strong id="half" aria-live="polite"></strong></div><div>경과 시간<strong id="time"></strong></div><div>현재 진폭<strong id="amp"></strong></div></div>
+</section>
+<aside>
+<div class="row"><h2>실험 조건</h2><button id="reset">↺ 초기화</button></div>
+<div><hr><div class="row"><label for="rate">감쇠율 γ (s⁻¹)</label><output for="rate" id="value"></output></div>
+<input type="range" id="rate" min="0" max="1.2" step="0.01" value="0.30">
+<div class="row"><small>0</small><small>1.20</small></div>
+<div class="buttons"><button data-rate="0">감쇠 없음</button><button data-rate=".3">기본값</button><button data-rate=".6">2배</button></div></div>
+<div><hr><small>초기 진폭 8 mm · 진동수 1.25 Hz</small>
+<div class="buttons"><button id="play">시작</button><button id="csv">모델 CSV ↓</button></div>
+<p id="hint"></p></div>
+</aside>
+</article>
+<details><summary><span>원리 이해</span>반감기는 어떻게 구할까요?</summary>
+<p>주황색 점선은 진폭의 크기를 위아래로 표시한 포락선입니다. 위쪽 점선이 8 mm에서 4 mm로 줄어드는 데 걸리는 시간이 반감기입니다.</p>
+<math display="block"><semantics><mrow><mi>A</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>A</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mo>−</mo><mi>γ</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">A(t)=A_0 e^{-γt}</annotation></semantics></math>
+<math display="block"><semantics><mrow><msub><mi>t</mi><mn>½</mn></msub><mo>=</mo><mfrac><mrow><mi>ln</mi><mn>2</mn></mrow><mi>γ</mi></mfrac><mspace width="1em"/><mo>(</mo><mi>γ</mi><mo>&gt;</mo><mn>0</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">t_{1/2}=\frac{\ln 2}{\gamma}\quad(\gamma>0)</annotation></semantics></math>
+<p>감쇠율이 <b>두 배</b>가 되면 반감기는 <b>절반</b>이 됩니다. 이 실험에서는 진동수를 고정했으므로 진동 주기는 0.80초로 일정합니다.</p></details>
+<footer>모델 CSV에는 0초부터 8초까지 0.02초 간격으로 계산한 위치와 진폭 401개가 담깁니다.</footer>
+</main>
+<script>
+const $=s=>document.getElementById(s),rate=$('rate'),plot=$('plot'),play=$('play');
+let g,t=0,frame=0,startTime,x,y;
+const amplitude=s=>8*Math.exp(-g*s),position=s=>amplitude(s)*Math.cos(2.5*Math.PI*s);
+function draw(){
+const w=plot.clientWidth,h=plot.clientHeight,l=34,r=w-12,b=h-42;
+x=s=>l+(r-l)*s/8;y=a=>30+(b-30)*(9-a)/18;
+const line=(a,c,d,e,color='#e1eaf4',dash='')=>'<line x1="'+a+'" y1="'+c+'" x2="'+d+'" y2="'+e+'" stroke="'+color+'" stroke-dasharray="'+dash+'"/>',
+label=(a,c,str,align='middle',color='#415978')=>'<text x="'+a+'" y="'+c+'" fill="'+color+'" text-anchor="'+align+'" font-size="12">'+str+'</text>';
+let svg=label(0,13,'위치 (mm)','start')+label(w/2,h-2,'시간 (s)');
+for(let i=0;i<=8;i+=w<400?2:1)svg+=line(x(i),30,x(i),b)+label(x(i),b+17,i);
+for(let a=-8;a<=8;a+=4)svg+=line(l,y(a),r,y(a),a?'#dee7f1':'#9bb1ca')+label(l-6,y(a)+4,a,'end');
+for(const f of [position,amplitude,s=>-amplitude(s)])svg+='<polyline fill="none" '+(f===position?'stroke="#075de5" stroke-width="2.3"':'stroke="#bf4905" stroke-width="1.6" stroke-dasharray="5 4"')+' points="'+Array.from({length:801},(_,i)=>x(i/100)+','+y(f(i/100))).join(' ')+'"/>';
+const half=Math.LN2/g,u=x(half),v=y(4);
+if(half<=8)svg+=line(u,25,u,b,'#a43b00','3 3')+line(l,v,u,v,'#a43b00','3 3')+'<circle cx="'+u+'" cy="'+v+'" r="4" fill="#aa4100"/>'+label(Math.min(r-36,Math.max(107,u)),15,'½  '+half.toFixed(2)+' s','middle','#a43b00');
+plot.innerHTML=svg+'<g id="now"><line y1="30" y2="'+b+'" stroke="#093a84" opacity=".45"/><circle r="5" stroke="white" stroke-width="1.5" fill="#09295b"/></g>';update();
+}
+function update(){
+$('now').setAttribute('transform','translate('+x(t)+' 0)');$('now').lastChild.setAttribute('cy',y(position(t)));
+$('time').textContent=t.toFixed(2)+' s';$('amp').textContent=amplitude(t).toFixed(2)+' mm';
+}
+function stop(){cancelAnimationFrame(frame);frame=0;play.textContent=t>=8?'다시 시작':t?'계속':'시작'}
+function reset(){t=0;stop();g=+rate.value;$('value').textContent=g.toFixed(2);
+const half=Math.LN2/g;
+$('half').textContent=g?half.toFixed(2)+' s':'없음';
+$('hint').textContent=!g?'진폭이 8 mm로 일정하므로 절반으로 줄어들지 않습니다.':half>8?'반감기가 8초보다 길어 그래프 밖에 있습니다.':'위쪽 점선이 4 mm에 닿는 시각은 '+half.toFixed(2)+'초입니다.';
+document.querySelectorAll('[data-rate]').forEach(btn=>btn.setAttribute('aria-pressed',+btn.dataset.rate===g));draw()}
+function tick(now){t=Math.min(8,Math.max(0,Math.floor((now-startTime)/20)/50));update();if(t<8)frame=requestAnimationFrame(tick);else stop()}
+play.onclick=()=>{if(frame)return stop();if(t>=8)t=0;startTime=performance.now()-1000*t;play.textContent='일시정지';frame=requestAnimationFrame(tick)};
+$('reset').onclick=()=>{rate.value=.3;reset()};rate.oninput=reset;
+document.querySelectorAll('[data-rate]').forEach(btn=>btn.onclick=()=>{rate.value=+btn.dataset.rate;reset()});
+$('csv').onclick=()=>{let rows=['time_s,position_mm,amplitude_mm,gamma_per_s'];for(let i=0;i<=400;i++){let s=i/50;rows.push([s,position(s),amplitude(s),g].join(','))}
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.download='decay-'+g.toFixed(2)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+reset();new ResizeObserver(draw).observe(plot);
+</script>
+</html>
