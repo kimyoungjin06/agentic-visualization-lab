@@ -1,0 +1,83 @@
+@font-face{font-family:LabSans;src:url("lab.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--sans:LabSans,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--muted:#445b7b;--accent:#114fbf}
+body,button,select,input,aside output,#clock,.eyebrow,#windRead{font-family:var(--sans)}
+body{font-size:16px;letter-spacing:-.015em;line-height:1.58;text-rendering:optimizeLegibility;overflow-wrap:anywhere}
+h1,h2,p,summary{text-wrap:pretty}
+h1{font-size:clamp(30px,3.3vw,43px);font-weight:780;letter-spacing:-.043em;line-height:1.17;color:#0a234b;margin:0}
+h2{font-size:20px;letter-spacing:-.028em;font-weight:730}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.015em;font-weight:690;color:var(--accent);margin:0 0 7px}
+.eyebrow b{font-weight:760;letter-spacing:.08em;font-size:12px}
+.eyebrow b:after{content:"";display:inline-block;height:10px;width:1px;background:#9db9e5;margin-left:10px}
+.hero p,.intro p{font-size:17px;line-height:1.55;letter-spacing:-.018em;color:var(--muted);margin:8px 0 0;max-width:none}
+.hero,.intro{margin:24px 0}
+nav strong,.wordmark{font-weight:820;letter-spacing:-.035em;font-size:21px;color:#073994;vertical-align:middle}
+.brand{font-weight:630;font-size:16px;color:#3b506f}
+a,button,select,.mode button,.bar button{font-size:15px;letter-spacing:-.012em;font-weight:620}
+small,.legend,#count,footer,.keys,.keys label,#tip,#note,#airPanel small,#derived,#status,#toggleState,#regime{font-size:14px;line-height:1.52}
+label,.params label,#airPanel label{font-size:15px;letter-spacing:-.01em}
+#airPanel .switch{font-size:17px}
+#status,#regime,.legend,.keys label{font-weight:560}
+#clock,#reading,#derived,#peak,.stats strong,.params output,aside output,#count{font-variant-numeric:tabular-nums;letter-spacing:-.018em;white-space:nowrap}
+.params output,.stats strong,aside output{font-size:26px;line-height:1.4;font-weight:710}
+.params output,.stats strong{color:#092758}
+.unit{font-size:.64em;letter-spacing:0;font-weight:560;color:var(--muted)}
+#reading,#derived,#peak{font-size:20px;line-height:1.38;font-weight:700}
+.caption{font-size:14px;color:var(--muted);font-weight:550;margin-right:7px}
+#clock{font-size:20px;letter-spacing:.015em}
+#tip{color:#deecff}#windRead{font-size:12px}
+#options select{font-size:14px}
+details{padding:0;overflow:hidden}
+summary{display:flex;align-items:center;gap:16px;list-style:none;line-height:1.45;font-size:18px;font-weight:660;letter-spacing:-.024em;padding:20px 24px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";font-size:20px;color:#305d9e;margin-left:auto}
+details[open] summary:after{content:"−"}
+summary span{font-size:14px;font-weight:660;color:var(--accent);min-width:4.4em;letter-spacing:0}
+details p,#challenge p{font-size:16px;line-height:1.82;color:#314866;max-width:48em}
+details p{margin:0 24px 16px}details p:last-child{margin-bottom:24px}
+.formula{display:block;max-width:max-content;border-left:3px solid #316de3;background:#edf4ff;color:#11386f;font:italic 1.18em/1.5 Georgia,serif;padding:8px 16px;margin:0 0 14px;letter-spacing:0}
+#prompt{font-size:15px}aside button{font-size:14px}
+@media(max-width:1000px){
+ .params output,.stats strong,aside output{font-size:22px}
+ #reading,#derived,#peak{font-size:18px}
+ #airPanel>.row:first-child{gap:8px}
+ .legend,#airPanel small,.caption{font-size:13px}
+}
+@media(max-width:700px){
+ .hero,.intro{margin:17px 0 14px}
+ .eyebrow{font-size:12px;margin-bottom:5px}.eyebrow b{font-size:11px}
+ .hero p,.intro p{font-size:15px;margin-top:6px;line-height:1.48}
+ .brand,nav a,a,button,.mode button,.bar button,select,.params label,#airPanel label{font-size:14px}
+ nav strong,.wordmark{font-size:18px}
+ h2,#airPanel .switch{font-size:16px}
+ .legend,#count,#tip,#note,small,.keys,.keys label,#status,#regime,#toggleState,#options select,footer{font-size:13px}
+ #reading,#derived,#peak,#clock{font-size:17px}
+ #tip{margin:2px 0 9px}
+ .params output{font-size:22px}
+ .stats strong{font-size:clamp(17px,5.3vw,22px)}
+ .stats .unit{font-size:12px}
+ .stats{grid-template-columns:1fr .9fr 1.2fr}
+ #plots>.row:first-child .legend{order:3;width:100%;gap:15px}
+ #plots>.row:first-child{gap:4px}
+ summary{font-size:16px;padding:16px;display:grid;grid-template-columns:1fr auto;gap:3px}
+ summary span{grid-column:1;font-size:13px}
+ summary:after{grid-column:2;grid-row:1/3}
+ details p{margin:0 16px 15px;font-size:15px}
+ .formula{font-size:1.04em;padding:8px 10px}
+}
+@media(max-width:380px){
+ #peak,.stats strong{font-size:16px}
+ #derived{font-size:15px}
+ .caption{font-size:12px;margin-right:4px}
+ .stats .unit{font-size:11px}
+ .keys{gap:6px}.keys label,.keys span{font-size:12px}
+ nav a{padding:4px 6px;font-size:13px}
+}
+body>header:has(.wordmark){padding:15px 0}
+body>header:has(.wordmark)>a{font-size:14px;text-decoration:none;font-weight:650}
+body>header:has(.wordmark) svg{margin-right:6px}
+#derived.caption{color:var(--muted);font-size:14px;font-weight:550}
+@media(max-width:380px){
+ .intro h1{font-size:26px}
+ .formula{font-size:14px;padding:8px}
+ body>header:has(.wordmark)>a{font-size:13px}
+}

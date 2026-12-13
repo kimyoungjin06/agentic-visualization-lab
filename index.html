@@ -92,11 +92,12 @@ canvas{height:164px}
 #plots{gap:5px;padding:3px}#peak{font-size:12px}canvas{height:135px}#reading{font-size:13px}
 #options select{padding:6px 2px;font-size:12px;width:100%}#options label{font-size:12px}
 .legend{font-size:11px}#derived{font-size:12px}.sub{gap:4px}.params output{font-size:16px}}
-</style></head>
+</style>
+<link rel="stylesheet" href="./type/lab.css"></head>
 <body>
 <header><nav class="wrap"><span><svg width="36" height="26" viewBox="0 0 36 26"><rect width="36" height="26" rx="7" fill="#0050ad"/><path d="M4 13Q8 -6 12 13T20 13T27 13T33 13" stroke="#9be5ff" stroke-width="2.4" fill="none"/></svg><strong>ERICA</strong>　<span class="brand">물리 실험실</span></span><a href="https://kimyoungjin06.github.io/agentic-visualization-lab/fit/">데이터 피팅 ↗</a></nav></header>
 <main class="wrap">
-<div class="hero row"><div><div class="eyebrow">MECHANICS　 /　 LAB 01</div><h1>용수철 가상 실험실</h1><p>추를 끌어 놓고 공기저항에 따라 진폭이 어떻게 달라지는지 관찰하세요.</p></div>
+<div class="hero row"><div><div class="eyebrow"><b>LAB 01</b> 진동과 감쇠</div><h1>용수철 가상 실험실</h1><p>추를 당겼다 놓아 보세요. 공기저항을 켜면 진폭이 어떻게 달라질까요?</p></div>
 <div class="mode"><button id="free" aria-pressed="true">자유 실험</button><button id="blind" aria-pressed="false">블라인드 실험</button></div></div>
 <div class="grid">
 <section class="stage">
@@ -108,7 +109,7 @@ canvas{height:164px}
 <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#c2ecff" opacity=".09"/></pattern>
 </defs>
 <rect width="340" height="350" fill="url(#grid)"/>
-<g id="scale" font-size="12" fill="#bed2db"></g>
+<g id="scale" font-size="14" fill="#dbeafe"></g>
 <path d="M7 210H305" stroke="#8ddcff" stroke-dasharray="5 5"/><text x="6" y="202" fill="#8ddcff" font-size="12">평형</text>
 <rect x="65" y="7" width="190" height="12" fill="url(#metal)" rx="4"/><path d="M69 19H251" stroke="#031e2c" stroke-width="4"/>
 <path id="coil" fill="none" stroke="url(#metal)" stroke-linejoin="round" stroke-width="5"/>
@@ -122,7 +123,7 @@ canvas{height:164px}
 <text id="weight" x="160" y="6" font-size="19" text-anchor="middle" fill="#452d15" font-weight="bold"/>
 <path d="M244 -19v38m-6 -32l6 -6 6 6m-12 20l6 6 6 -6" stroke="#ffd388" stroke-width="2" fill="none"/>
 </g></svg>
-<progress id="progress" value="0" max="8"></progress><div id="tip">추를 위아래로 끌어 놓거나 시작을 누르세요.</div>
+<progress id="progress" value="0" max="8"></progress><div id="tip">추를 움직이거나 실험 시작을 누르세요.</div>
 <div class="bar"><button id="play">▶　실험 시작</button><button id="reset">↺ 초기화</button></div>
 </section>
 <section id="charts"><div id="airPanel">
@@ -154,21 +155,32 @@ canvas{height:164px}
 <section id="challenge" hidden><h2>미지의 용수철을 찾아보세요</h2>
 <p>질량은 1 kg입니다. 실험 후 CSV에서 같은 방향의 봉우리 간격 T와 높이 X₁, X₂를 구하세요. γ = ln(X₁/X₂)/T, b = 2mγ, k = m[(2π/T)² + γ²]입니다. T는 초로 환산하세요.</p>
 <div class="row"><label>k (N/m) <input id="guessK" type="number" step="any" min="0"></label><label>b (N·s/m) <input id="guessB" type="number" step="any" min="0"></label><button id="reveal" disabled>정답 확인</button><button id="new">새 문제</button></div><div id="answer" role="status"></div></section>
-<details><summary>왜 진동이 줄어들까요?　·　자동차 서스펜션</summary>
+<details><summary><span>생활 속 물리</span>과속방지턱을 지나면 왜 차의 흔들림이 줄어들까요?</summary>
 <p>과속방지턱을 지난 차체를 한 개의 질량으로 단순화합니다. 용수철은 차체를 평형점으로 되돌리고, 댐퍼는 속도와 반대 방향으로 힘을 가해 역학적 에너지를 열로 바꿉니다. 이 실험은 도로의 입력이 끝난 뒤 정지 상태에서 놓은 자유진동을 다룹니다.</p>
 <p>m = 1 kg, k = 64 N/m로 맞추고 b를 0, 2, 16, 30 N·s/m로 바꿔 반복하세요. 임계감쇠 b = 2√(mk)보다 감쇠를 더 키우면 평형점에 더 빨리 도달할까요? 보조 그래프에서 에너지와 위상 공간도 비교하세요.</p></details>
-<details><summary>실험 제안　·　바람과 센서 잡음은 어떻게 다를까요?</summary>
-<p>센서 잡음을 0으로 두고 공기저항을 켜세요. 유효 항력 면적을 0.25 m²로 설정하고 바람을 강하게 바꿔 보세요. 회색 점선은 같은 초기 조건에서 공기 효과를 뺀 궤적입니다. 변위 차이는 두 이론값을 뺀 값으로, 1 mm는 1,000 µm입니다. 공기 옵션 변경 시 직전 기록 한 건만 별도로 유지됩니다. 바람은 추의 운동을 바꾸고, 센서 잡음은 측정점만 바꿉니다.</p>
+<details><summary><span>비교 실험</span>바람과 센서 잡음은 어떻게 다를까요?</summary>
+<p>센서 잡음을 0으로 두고 공기저항을 켜세요. 유효 항력 면적을 0.25 m²로 설정하고 바람을 강하게 바꿔 보세요. 회색 점선은 같은 초기 조건에서 공기 효과를 뺀 궤적입니다. 변위 차이는 두 이론값을 뺀 값으로, 1 mm는 1,000 µm입니다. 공기 옵션 변경 시 직전 기록 한 건만 별도로 유지됩니다. </p><p>바람은 추의 운동을 바꾸고, 센서 잡음은 측정점만 바꿉니다.</p>
 <p>상대속도 u = v − v<sub>바람</sub>에 대해 항력 F = −ρ CᴅA u|u|/2를 더합니다. 공기 밀도는 1.2 kg/m³입니다. CᴅA는 항력계수와 단면적의 곱으로, 큰 값은 넓은 판을 달았다고 가정한 교육용 설정입니다. 상하 기류는 0.2초마다 정한 난수를 부드럽게 연결합니다. 같은 바람을 반복해 비교할 수 있도록 난수 시드를 고정했습니다.</p>
 <p>정지한 공기는 에너지를 소산시키며, 바람은 추에 에너지를 공급할 수도 있습니다. 비선형 항력이 있으면 자유진동 공식으로 구한 감쇠계수에 오차가 생깁니다. 블라인드 실험에서는 공기 효과를 끕니다.</p></details>
-<details><summary>실험식과 데이터 읽는 법</summary>
-<p>중력이 포함된 평형점 기준으로 공기 효과를 끄면 mx″ + bx′ + kx = 0을 풉니다. 감쇠비 ζ = b/(2√(mk))입니다. ζ &lt; 1일 때 γ = b/(2m), 감쇠 각진동수 ω = √(k/m − γ²)입니다. 장치 그림은 움직임을 확대해 보여줍니다.</p>
+<details><summary><span>분석 가이드</span>운동방정식과 센서 데이터 읽기</summary>
+<p><span class="formula">mx″ + bx′ + kx = 0</span>공기저항을 끄면 위 식으로 추의 운동을 계산합니다. 변위는 중력과 용수철의 힘이 균형을 이루는 지점에서 잽니다. 감쇠비 ζ = b/(2√(mk))입니다. ζ &lt; 1일 때 γ = b/(2m), 감쇠 각진동수 ω = √(k/m − γ²)입니다. 장치 그림은 움직임을 확대해 보여줍니다.</p>
 <p>주황색 센서 값은 이론 변위에 평균 0, 표준편차 σ인 독립 정규 잡음을 더한 모의 측정값입니다. 보조 그래프는 이론값입니다. 위상 공간의 가로축은 변위, 세로축은 속도입니다. 역학적 에너지는 (mv² + kx²)/2입니다.</p>
 <p>8초 동안 센서는 일정한 시간 간격으로 측정합니다. CSV에는 시간과 변위만 저장합니다. 진동이 사라진 임계·과감쇠에는 감쇠 코사인 피팅을 적용할 수 없습니다. 초기화하면 현재 기록을 지우고 실험 조건은 유지합니다.</p></details>
 <footer class="row"><small>가상 실험 · 실제 측정값과 구분해 주세요.</small><a href="https://github.com/kimyoungjin06/agentic-research-lab/tree/main/projects/damped-oscillation">Python 분석 예제 ↗</a></footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
+function valueText(id,number,unit,label=''){
+ const target=$(id);
+ const suffix=document.createElement('span');
+ suffix.className='unit';suffix.textContent=unit;
+ target.replaceChildren(String(number)+(unit?' ':''),suffix);
+ if(label){
+  const caption=document.createElement('span');
+  caption.className='caption';caption.textContent=label;
+  target.prepend(caption);
+ }
+}
 const fields=['m','k','b','x','n','hz','unit','air','area','gust'];
 const units=['kg','N/m','N·s/m','mm','mm'];
 let blind=false, secret, state='ready', elapsed=0, start, frame, samples=[], drag=null;
@@ -189,7 +201,7 @@ function configure(){
  alpha=b/(2*m);omega0=Math.sqrt(k/m);delta=k/m-alpha**2;
  [m,k,b,x0,sigma].forEach((val,i)=>{
   let id=fields[i], masked=blind&&(i===1||i===2);
-  $(id+'o').textContent=masked?'? '+units[i]:val.toFixed([1,0,1,1,2][i])+' '+units[i];
+  valueText(id+'o',masked?'?':val.toFixed([1,0,1,1,2][i]),units[i]);
   $(id).hidden=masked;
  });
  const type=!b?'무감쇠':Math.abs(delta)<1e-9?'임계감쇠':delta>0?'부족감쇠':'과감쇠';
@@ -199,7 +211,7 @@ function configure(){
  $('flow').style.display=air?'':'none';
  $('options').hidden=!air;
  $('toggleState').textContent=air?'켜짐':'꺼짐';
- $('airHelp').textContent=air?'아래 그래프에서 저항을 켰을 때와 껐을 때의 차이를 µm 단위로 비교하세요.':'켜면 저항에 따른 변위 차이를 확대해 볼 수 있습니다.';
+ $('airHelp').textContent=air?'두 번째 그래프에서 변위 차이(켬 − 끔)를 확인하세요.':'공기저항을 켜면 두 궤적의 차이를 확대해 보여줍니다.';
  $('diff').disabled=!air;
  if(!air&&$('view').value==='diff')$('view').value='v';
  trajectory=air?integrate():null;
@@ -209,7 +221,8 @@ function configure(){
   span=Math.max(span,Math.ceil(Math.abs(p.x)/10)*10);
   peak=Math.max(peak,Math.abs(p.x-linear(p.t).x)*1000);
  }
- $('peak').textContent=air?'8초 예상 최대 차이 '+(peak<0.01&&peak>0?'< 0.01':peak.toFixed(2))+' µm':'';
+ $('peak').hidden=!air;
+ if(air)valueText('peak',peak<0.01&&peak>0?'< 0.01':peak.toFixed(2),'µm','8초간 예상 최대 차이');
  scale();
  $('regime').textContent=air?'비선형 항력'+(gust?' + 바람':''):blind?'미지의 조건':type+'  ·  ζ = '+(alpha/omega0).toFixed(3);
 }
@@ -297,10 +310,10 @@ function graph(id,points,field,limit){
  }
  const ctx=canvas.getContext('2d'),phase=field==='phase',energy=field==='e';
  ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
- const left=46,right=w-16,base=h-29;
+ const left=52,right=w-16,base=h-34;
  const X=x=>left+(right-left)*(phase?(x+span)/(2*span):x/8);
  const Y=y=>base-(base-12)*(energy?y/limit:(1+y/limit)/2);
- ctx.font='11px system-ui';ctx.fillStyle='#50697c';ctx.lineWidth=1;
+ ctx.font='520 13px LabSans, system-ui';ctx.fillStyle='#50697c';ctx.lineWidth=1;
  function line(x,y,u,v,col){
   ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();
  }
@@ -359,9 +372,15 @@ function draw(){
  graph('other',points,field,limit);
  $('clock').textContent=elapsed.toFixed(2)+' / 8 s';
  $('count').textContent=samples.length+'개 기록';
- $('reading').textContent=samples.length?samples.at(-1)[1].toFixed(2)+' mm':'초기 '+x0.toFixed(1)+' mm';
- $('derived').textContent=field==='diff'?(state==='ready'?'예상 차이 · 켬 − 끔':((p.x-linear(elapsed).x)*1000).toFixed(2)+' µm'):state==='ready'?(blind?'실험 시작 후 표시':air?'공기 효과 적용 · 예상 궤적':'점선 · 예상 궤적'):
-  field==='phase'?'세로축 속도 (mm/s)':p[field].toFixed(3)+({v:' mm/s',a:' mm/s²',e:' mJ'})[field];
+ valueText('reading',samples.length?samples.at(-1)[1].toFixed(2):x0.toFixed(1),'mm',samples.length?'센서값':'초기 변위');
+ if(state==='ready'||field==='phase'){
+  $('derived').textContent=blind&&state==='ready'?'실험 시작 후 표시':field==='phase'?'세로축 속도 (mm/s)':field==='diff'?'예상 차이 · 켬 − 끔':'예상 궤적';
+  $('derived').className='caption';
+ }else{
+  $('derived').className='';
+  if(field==='diff')valueText('derived',((p.x-linear(elapsed).x)*1000).toFixed(2),'µm','현재 차이');
+  else valueText('derived',p[field].toFixed(3),{v:'mm/s',a:'mm/s²',e:'mJ'}[field]);
+ }
 }
 function change(next){
  state=next;
@@ -372,7 +391,7 @@ function change(next){
  if(!blind&&state!=='ready')$('airHelp').textContent='공기 조건을 변경하면 현재 기록을 별도로 보관하고 '+(running?'다시 측정합니다.':'새 실험을 준비합니다.');
  $('csv').disabled=running||samples.length<2;
  $('reveal').disabled=state!=='done';
- $('tip').textContent=ready?'추를 위아래로 끌어 놓거나 시작을 누르세요.':running?'실시간으로 변위를 기록하고 있습니다.':'초기화를 누르면 조건을 바꿀 수 있습니다.';
+ $('tip').textContent=ready?'추를 움직이거나 실험 시작을 누르세요.':running?'실시간으로 변위를 기록하고 있습니다.':'초기화를 누르면 조건을 바꿀 수 있습니다.';
  $('note').textContent=ready?'아래쪽이 양의 방향입니다. 초기 속도는 0입니다.':'초기화 전에 필요한 데이터를 저장하세요.';
  draw();
 }
@@ -442,5 +461,6 @@ function download({csv,name}){
  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
-reset();new ResizeObserver(draw).observe($('charts'));
+reset();document.fonts.ready.then(draw);
+new ResizeObserver(draw).observe($('charts'));
 </script></body></html>
