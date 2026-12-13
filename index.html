@@ -93,11 +93,14 @@ canvas{height:164px}
 #options select{padding:6px 2px;font-size:12px;width:100%}#options label{font-size:12px}
 .legend{font-size:11px}#derived{font-size:12px}.sub{gap:4px}.params output{font-size:16px}}
 </style>
-<link rel="stylesheet" href="./type/lab.css"></head>
+<link rel="stylesheet" href="./type/math/katex.min.css">
+<link rel="stylesheet" href="./type/lab.css">
+<script defer src="./type/math/katex.min.js"></script>
+<script defer src="./type/equations.js"></script></head>
 <body>
 <header><nav class="wrap"><span><svg width="36" height="26" viewBox="0 0 36 26"><rect width="36" height="26" rx="7" fill="#0050ad"/><path d="M4 13Q8 -6 12 13T20 13T27 13T33 13" stroke="#9be5ff" stroke-width="2.4" fill="none"/></svg><strong>ERICA</strong>　<span class="brand">물리 실험실</span></span><a href="https://kimyoungjin06.github.io/agentic-visualization-lab/fit/">데이터 피팅 ↗</a></nav></header>
 <main class="wrap">
-<div class="hero row"><div><div class="eyebrow"><b>LAB 01</b> 진동과 감쇠</div><h1>용수철 가상 실험실</h1><p>추를 당겼다 놓아 보세요. 공기저항을 켜면 진폭이 어떻게 달라질까요?</p></div>
+<div class="hero row"><div><div class="eyebrow"><b>LAB 01</b> 진동과 감쇠</div><h1>용수철 가상 실험실</h1><p>추를 당겼다 놓아 보세요. <b>공기저항</b>을 켜면 <b>진폭</b>이 어떻게 달라질까요?</p></div>
 <div class="mode"><button id="free" aria-pressed="true">자유 실험</button><button id="blind" aria-pressed="false">블라인드 실험</button></div></div>
 <div class="grid">
 <section class="stage">
@@ -153,19 +156,37 @@ canvas{height:164px}
 <small id="note">아래쪽이 양의 방향입니다. 초기 속도는 0입니다.</small></div>
 </section>
 <section id="challenge" hidden><h2>미지의 용수철을 찾아보세요</h2>
-<p>질량은 1 kg입니다. 실험 후 CSV에서 같은 방향의 봉우리 간격 T와 높이 X₁, X₂를 구하세요. γ = ln(X₁/X₂)/T, b = 2mγ, k = m[(2π/T)² + γ²]입니다. T는 초로 환산하세요.</p>
+<p>추의 질량은 <b>1 kg</b>입니다. CSV에서 같은 방향으로 연이어 나타나는 두 봉우리의 높이와 시간 간격을 구하세요. 높이는 평형점에서 잰 거리이고, 시간 간격은 초 단위입니다.</p><div class="math-block"><h3>봉우리 두 개로 감쇠율과 계수 추정하기</h3>
+<div class="equation">\gamma=\frac{1}{T}\ln\!\left(\frac{X_1}{X_2}\right)</div>
+<div class="equation">b=2m\gamma</div>
+<div class="equation">k=m\left[\left(\frac{2\pi}{T}\right)^2+\gamma^2\right]</div>
+</div>
 <div class="row"><label>k (N/m) <input id="guessK" type="number" step="any" min="0"></label><label>b (N·s/m) <input id="guessB" type="number" step="any" min="0"></label><button id="reveal" disabled>정답 확인</button><button id="new">새 문제</button></div><div id="answer" role="status"></div></section>
 <details><summary><span>생활 속 물리</span>과속방지턱을 지나면 왜 차의 흔들림이 줄어들까요?</summary>
 <p>과속방지턱을 지난 차체를 한 개의 질량으로 단순화합니다. 용수철은 차체를 평형점으로 되돌리고, 댐퍼는 속도와 반대 방향으로 힘을 가해 역학적 에너지를 열로 바꿉니다. 이 실험은 도로의 입력이 끝난 뒤 정지 상태에서 놓은 자유진동을 다룹니다.</p>
-<p>m = 1 kg, k = 64 N/m로 맞추고 b를 0, 2, 16, 30 N·s/m로 바꿔 반복하세요. 임계감쇠 b = 2√(mk)보다 감쇠를 더 키우면 평형점에 더 빨리 도달할까요? 보조 그래프에서 에너지와 위상 공간도 비교하세요.</p></details>
+<p>질량은 <b>1 kg</b>, 강성은 <b>64 N/m</b>로 설정하세요. 감쇠계수를 0, 2, 16, 30 N·s/m로 바꿔 가며 비교하세요.</p><div class="math-block"><h3>임계감쇠 계수</h3>
+<div class="equation">b_{\mathrm{crit}}=2\sqrt{mk}</div>
+<div class="equation">b_{\mathrm{crit}}=16\,\mathrm{N\,s/m}</div>
+</div><p><b>임계감쇠</b>보다 감쇠를 더 키우면 평형점으로 더 빨리 돌아올까요? 보조 그래프에서 에너지와 위상 공간을 비교하세요.</p></details>
 <details><summary><span>비교 실험</span>바람과 센서 잡음은 어떻게 다를까요?</summary>
-<p>센서 잡음을 0으로 두고 공기저항을 켜세요. 유효 항력 면적을 0.25 m²로 설정하고 바람을 강하게 바꿔 보세요. 회색 점선은 같은 초기 조건에서 공기 효과를 뺀 궤적입니다. 변위 차이는 두 이론값을 뺀 값으로, 1 mm는 1,000 µm입니다. 공기 옵션 변경 시 직전 기록 한 건만 별도로 유지됩니다. </p><p>바람은 추의 운동을 바꾸고, 센서 잡음은 측정점만 바꿉니다.</p>
-<p>상대속도 u = v − v<sub>바람</sub>에 대해 항력 F = −ρ CᴅA u|u|/2를 더합니다. 공기 밀도는 1.2 kg/m³입니다. CᴅA는 항력계수와 단면적의 곱으로, 큰 값은 넓은 판을 달았다고 가정한 교육용 설정입니다. 상하 기류는 0.2초마다 정한 난수를 부드럽게 연결합니다. 같은 바람을 반복해 비교할 수 있도록 난수 시드를 고정했습니다.</p>
+<p>센서 잡음을 0으로 두고 공기저항을 켜세요. 유효 항력 면적을 0.25 m²로 설정하고 바람을 강하게 바꿔 보세요. 회색 점선은 같은 초기 조건에서 공기 효과를 뺀 궤적입니다. 변위 차이는 두 이론값을 뺀 값으로, 1 mm는 1,000 µm입니다. 공기 옵션 변경 시 직전 기록 한 건만 별도로 유지됩니다. </p><p>바람은 <b>추의 운동</b>을 바꾸고, 센서 잡음은 <b>측정점</b>만 바꿉니다.</p>
+<p>추의 속도에서 바람의 속도를 빼면 공기에 대한 <b>상대속도</b>를 구할 수 있습니다. 항력은 이 상대속도와 반대 방향으로 작용합니다.</p><div class="math-block"><h3>상대속도와 공기저항</h3>
+<div class="equation">u=v-v_{\mathrm{wind}}</div>
+<div class="equation">F_{\mathrm{drag}}=-\frac{1}{2}\rho C_D A\,u\lvert u\rvert</div>
+</div><p>공기 밀도는 1.2 kg/m³입니다. 유효 항력 면적은 항력계수와 단면적의 곱입니다. 상하 기류는 0.2초마다 정한 난수를 부드럽게 연결합니다. 같은 바람을 반복해 비교할 수 있도록 난수 시드를 고정했습니다.</p>
 <p>정지한 공기는 에너지를 소산시키며, 바람은 추에 에너지를 공급할 수도 있습니다. 비선형 항력이 있으면 자유진동 공식으로 구한 감쇠계수에 오차가 생깁니다. 블라인드 실험에서는 공기 효과를 끕니다.</p></details>
 <details><summary><span>분석 가이드</span>운동방정식과 센서 데이터 읽기</summary>
-<p><span class="formula">mx″ + bx′ + kx = 0</span>공기저항을 끄면 위 식으로 추의 운동을 계산합니다. 변위는 중력과 용수철의 힘이 균형을 이루는 지점에서 잽니다. 감쇠비 ζ = b/(2√(mk))입니다. ζ &lt; 1일 때 γ = b/(2m), 감쇠 각진동수 ω = √(k/m − γ²)입니다. 장치 그림은 움직임을 확대해 보여줍니다.</p>
-<p>주황색 센서 값은 이론 변위에 평균 0, 표준편차 σ인 독립 정규 잡음을 더한 모의 측정값입니다. 보조 그래프는 이론값입니다. 위상 공간의 가로축은 변위, 세로축은 속도입니다. 역학적 에너지는 (mv² + kx²)/2입니다.</p>
-<p>8초 동안 센서는 일정한 시간 간격으로 측정합니다. CSV에는 시간과 변위만 저장합니다. 진동이 사라진 임계·과감쇠에는 감쇠 코사인 피팅을 적용할 수 없습니다. 초기화하면 현재 기록을 지우고 실험 조건은 유지합니다.</p></details>
+<p>공기저항을 끄면 추의 운동은 질량, 감쇠계수, 강성으로 결정됩니다. 변위는 중력과 용수철의 힘이 균형을 이루는 <b>평형점</b>에서 잽니다.</p><div class="math-block"><h3>자유진동의 운동방정식과 감쇠비</h3>
+<div class="equation">m\ddot{x}+b\dot{x}+kx=0</div>
+<div class="equation">\zeta=\frac{b}{2\sqrt{mk}}</div>
+</div><p>감쇠비가 0보다 크고 1보다 작으면 진폭이 줄어들면서 진동합니다. 이때 <b>감쇠율</b>과 <b>감쇠 각진동수</b>는 다음과 같습니다.</p><div class="math-block"><h3>부족감쇠 조건</h3>
+<div class="equation">\gamma=\frac{b}{2m}</div>
+<div class="equation">\omega_d=\sqrt{\frac{k}{m}-\gamma^2}</div>
+</div>
+<p>주황색 센서 값은 이론 변위에 평균 0, 표준편차 σ인 독립 정규 잡음을 더한 모의 측정값입니다. 보조 그래프는 이론값입니다. 위상 공간의 가로축은 변위, 세로축은 속도입니다. 역학적 에너지는 운동 에너지와 탄성 위치 에너지의 합입니다.</p><div class="math-block"><h3>역학적 에너지</h3>
+<div class="equation">E=\frac{1}{2}mv^2+\frac{1}{2}kx^2</div>
+</div>
+<p>8초 동안 센서는 일정한 시간 간격으로 측정합니다. CSV에는 <b>시간과 변위</b>만 저장합니다. 진동이 사라진 임계·과감쇠에는 감쇠 코사인 피팅을 적용할 수 없습니다. 초기화하면 현재 기록을 지우고 실험 조건은 유지합니다.</p></details>
 <footer class="row"><small>가상 실험 · 실제 측정값과 구분해 주세요.</small><a href="https://github.com/kimyoungjin06/agentic-research-lab/tree/main/projects/damped-oscillation">Python 분석 예제 ↗</a></footer>
 </main>
 <script>
@@ -313,7 +334,7 @@ function graph(id,points,field,limit){
  const left=52,right=w-16,base=h-34;
  const X=x=>left+(right-left)*(phase?(x+span)/(2*span):x/8);
  const Y=y=>base-(base-12)*(energy?y/limit:(1+y/limit)/2);
- ctx.font='520 13px LabSans, system-ui';ctx.fillStyle='#50697c';ctx.lineWidth=1;
+ ctx.font='520 13px Pretendard, system-ui';ctx.fillStyle='#50697c';ctx.lineWidth=1;
  function line(x,y,u,v,col){
   ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();
  }
