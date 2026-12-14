@@ -47,3 +47,9 @@ gh-pages 브랜치의 erica/ 폴더에 참가자 페이지, 파일 두 개, 실�
 [냉각 예제](examples/physics/cooling/README.md)로 주제가 바뀌어도 단위와 검산값을 인계하는지 확인한다. [독립 검토](HARNESS.md#독립-검토)는 스테이지에 올린 파일을 기준으로 한다. 로컬 검토 기록은 커밋하지 않는다.
 
 공기저항과 잡음은 python scripts/check_browser.py로 분리해서 검사한다. Chromium에서 너비 320·390·768·1024·1280px와 CSV 401행을 대조했다. 실제 모바일 기기 검증은 별도다.
+
+## ERICA 용수철 랩미팅 웹 보고서
+
+[웹 보고서](https://kimyoungjin06.github.io/agentic-visualization-lab/erica/lab-meeting/)의 정적 원본은 `examples/physics/erica/lab-meeting/`에 있다. KRISS 데이터북의 장별 목차와 절 바로가기를 참고했다. 자유진동 조작, 항력과 잡음의 모의 기록 비교, 블라인드 추정과 공통 합성 데이터 잔차를 제공한다.
+
+Chromium의 320·390·600·768·1024·1280·1440px 화면에서 가로 넘침과 탐색을 점검했다. 키보드 조작, 재생·정지·초기화, CSV 401행, 항력 차이 10.84 µm, 공통 데이터 잔차 RMSE 0.038 mm를 검산했다. 배포할 때 같은 파일을 gh-pages의 `erica/lab-meeting/`에 복사하며 참가자 페이지의 용수철 실습 단계에서 연결한다.

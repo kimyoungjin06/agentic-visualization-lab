@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ERICA 용수철 자유진동의 감쇠, 공기저항, 센서 잡음과 CSV 검산을 탐색하는 랩미팅 보고서">
+<meta name="theme-color" content="#102945">
+<title>ERICA 용수철 가상 실험실 · 랩미팅 보고서</title>
+<link rel="stylesheet" href="report.css">
+<link rel="stylesheet" href="../../type/math/katex.min.css">
+<script src="../../type/math/katex.min.js" defer></script>
+<script src="../../type/equations.js" defer></script>
+<script src="records.js" defer></script>
+<script src="report.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#overview">ERICA <span>연구 실습</span></a>
+    <nav class="primary-nav" aria-label="주요 메뉴">
+      <a href="#overview">보고서</a>
+      <a href="#explore">인터랙티브 실험</a>
+      <a href="#sources">참고 자료</a>
+    </nav>
+    <nav class="mobile-nav" aria-label="보고서 목차">
+      <a href="#overview" aria-current="location">실험 개요</a>
+      <a href="#explore">감쇠와 관측</a>
+      <a href="#analysis">CSV 검산</a>
+      <a href="#discussion">실측 검증</a>
+    </nav>
+    <a class="portal" href="../">참가자 실습실 ↗</a>
+  </div>
+</header>
+<div class="report-layout">
+  <aside class="chapters">
+    <nav aria-label="보고서 목차">
+      <p class="nav-heading">보고서 목차</p>
+      <a href="#overview" aria-current="location"><span>01</span> 실험 개요</a>
+      <a href="#explore"><span>02</span> 감쇠와 관측</a>
+      <a href="#analysis"><span>03</span> CSV 검산</a>
+      <a href="#discussion"><span>04</span> 실측 검증</a>
+    </nav>
+  </aside>
+  <main id="main">
+    <section id="overview" aria-labelledby="report-title">
+      <div class="cover">
+        <div class="cover-copy">
+          <p class="eyebrow">랩미팅 보고서</p>
+          <h1 id="report-title">용수철<br>가상 실험실</h1>
+          <p class="cover-description">자유진동의 조건을 바꿔 궤적을 비교하고, 변위 기록에서 강성과 감쇠계수를 추정합니다.</p>
+          <a class="primary cover-link" href="#explore">실험 열기 <span aria-hidden="true">↓</span></a>
+        </div>
+        <img src="spring.webp" width="571" height="570" alt="ERICA 용수철 실험 화면의 코일 스프링과 1 kg 추">
+      </div>
+      <dl class="overview-values">
+        <div><dt>기본 질량</dt><dd>1 <span>kg</span></dd></div>
+        <div><dt>샘플링 주파수</dt><dd>50 <span>Hz</span></dd></div>
+        <div><dt>8초 기록</dt><dd>401 <span>점</span></dd></div>
+      </dl>
+      <div class="prose">
+        <p>평형점에서 <strong>8 mm</strong> 당긴 추를 정지 상태에서 놓습니다. 강성은 64 N/m, 기본 감쇠계수는 0.6 N·s/m입니다. 공기저항과 센서 잡음은 한 번에 하나씩 켜고 기본 조건과 비교합니다.</p>
+        <details>
+          <summary id="model">자유진동 모형과 가정</summary>
+          <div class="equation">m\ddot{x}+b\dot{x}+kx=0</div>
+          <p>정적 평형점에서 잰 변위가 <var>x</var>입니다. 부족감쇠의 감쇠율은 <var>γ</var> = <var>b</var>/(2<var>m</var>)이고 포락선 반감기는 ln(2)/<var>γ</var>입니다. 임계감쇠 계수 2√(<var>mk</var>)는 이 조건에서 16 N·s/m입니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="explore" class="chapter" aria-labelledby="explore-title">
+      <h2 id="explore-title">감쇠와 관측</h2>
+      <p class="intro">감쇠계수를 16 N·s/m보다 크게 하면 평형점에 더 빨리 가까워질까요? 과감쇠를 선택하고 임계감쇠 곡선과 겹쳐 보세요.</p>
+      <noscript><p>그래프와 조작기를 사용하려면 JavaScript를 켜세요. 아래 보고서와 참고 자료는 그대로 읽을 수 있습니다.</p></noscript>
+
+      <div class="explorer">
+        <fieldset class="segmented" id="conditions">
+          <legend class="visually-hidden">실험 조건</legend>
+          <label><input type="radio" name="condition" value="decay" checked><span>자유진동</span></label>
+          <label><input type="radio" name="condition" value="drag"><span>공기저항</span></label>
+          <label><input type="radio" name="condition" value="noise"><span>센서 잡음</span></label>
+        </fieldset>
+
+        <div class="experiment-controls" id="decay-controls">
+          <label class="range-label" for="damping"><strong>감쇠계수 <var>b</var></strong><output id="damping-value" for="damping">0.6 N·s/m</output></label>
+          <input type="range" id="damping" min="0" max="40" step="0.1" value="0.6" aria-label="감쇠계수 (N·s/m)">
+          <div class="comparison-row">
+            <div class="presets" aria-label="감쇠 프리셋">
+              <button type="button" data-damping="0">무감쇠</button>
+              <button type="button" data-damping="2">부족감쇠</button>
+              <button type="button" data-damping="16">임계감쇠</button>
+              <button type="button" data-damping="30">과감쇠</button>
+            </div>
+            <label class="comparison-label">비교 기준
+              <select id="comparison">
+                <option value="default">기본 조건 (0.6 N·s/m)</option>
+                <option value="critical">임계감쇠 (16 N·s/m)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="mode-note" id="mode-note" hidden></div>
+        <div class="chart-block">
+          <div class="chart-top">
+            <h3 id="live-title">변위 궤적</h3>
+            <div class="legend" id="live-legend"></div>
+          </div>
+          <canvas id="live-chart" role="img" aria-label="시간에 따른 용수철의 모의 변위" aria-describedby="live-summary"></canvas>
+          <p class="chart-summary" id="live-summary">기본 조건의 포락선 반감기는 약 2.31초입니다.</p>
+        </div>
+
+        <div class="playback">
+          <button type="button" class="primary" id="play">재생</button>
+          <label for="time" class="visually-hidden">그래프 시각 (초)</label>
+          <input type="range" id="time" min="0" max="8" step=".02" value="0">
+          <output id="time-value" for="time">0.00 / 8 s</output>
+        </div>
+        <div class="experiment-footer">
+          <button type="button" class="secondary" id="reset">초기화</button>
+          <button type="button" class="secondary" id="export-live">현재 조건 CSV ↓</button>
+        </div>
+      </div>
+
+      <div class="prose key-result">
+        <h3 id="model-effects">운동과 관측의 차이</h3>
+        <p>정지한 공기의 항력을 모형에 더하면 이론 변위가 달라집니다. 유효 항력 면적 0.10 m²에서 기본 궤적과의 최대 차이는 2 ms 계산 격자 기준 <strong>10.87 µm</strong>, 50 Hz CSV 기준 <strong>10.84 µm</strong>입니다.</p>
+        <p>센서 잡음은 이론 변위에 더해지는 독립 정규 잡음입니다. 표준편차 0.04 mm로 설정한 모의 기록 한 건에서 관측 편차의 표본 표준편차는 <strong>0.0405 mm</strong>였습니다.</p>
+      </div>
+    </section>
+
+    <section id="analysis" class="chapter" aria-labelledby="analysis-title">
+      <h2 id="analysis-title">CSV 검산</h2>
+      <p class="intro">블라인드 실험에서는 모형의 강성과 감쇠계수를 추정하고, 공통 데이터에서는 적합 결과를 봉우리와 잔차로 확인합니다.</p>
+      <div class="explorer analysis-explorer">
+        <fieldset id="dataset" class="segmented">
+          <legend class="visually-hidden">검산 데이터 선택</legend>
+          <label><input type="radio" name="dataset" value="blind" checked><span>블라인드 실험</span></label>
+          <label><input type="radio" name="dataset" value="common"><span>공통 데이터 01.csv</span></label>
+        </fieldset>
+        <div class="analysis-controls">
+          <p id="data-description">질량 1 kg의 무잡음 실험 한 건입니다.</p>
+          <label id="residual-control" hidden><input type="checkbox" id="residual"> 잔차 보기</label>
+        </div>
+        <div class="chart-block analysis-chart">
+          <div class="chart-top">
+            <h3 id="data-title">블라인드 변위 기록</h3>
+            <div class="legend" id="data-legend"></div>
+          </div>
+          <canvas id="data-chart" role="img" aria-label="분석 데이터의 시간별 변위" aria-describedby="data-summary"></canvas>
+          <p class="chart-summary" id="data-summary">표시한 두 봉우리는 0.72초와 1.44초에 있습니다.</p>
+        </div>
+        <div class="prose additional" id="blind-panel">
+          <p>같은 방향의 두 봉우리 높이는 6.443 mm와 5.189 mm입니다. 높이의 비와 0.72초의 간격으로 감쇠율을 계산합니다.</p>
+          <div class="equation compact">\begin{aligned}\gamma&amp;=\ln(X_1/X_2)/T\\ b&amp;=2m\gamma\\ k&amp;=m[(2\pi/T)^2+\gamma^2]\end{aligned}</div>
+          <details id="reveal">
+            <summary>추정값과 공개 모형값 비교</summary>
+            <table>
+              <thead><tr><th scope="col">방법</th><th scope="col"><var>k</var> (N/m)</th><th scope="col"><var>b</var> (N·s/m)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">봉우리 두 개</th><td>76.24</td><td>0.6014</td></tr>
+                <tr><th scope="row">전체 시계열 적합</th><td>76.00</td><td>0.6000</td></tr>
+                <tr><th scope="row">공개 모형값</th><td>76.00</td><td>0.6000</td></tr>
+              </tbody>
+            </table>
+          </details>
+        </div>
+        <div class="prose additional" id="common-panel" hidden>
+          <table>
+            <thead><tr><th scope="col">방법</th><th scope="col">감쇠율 (s⁻¹)</th><th scope="col">진동수 (Hz)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">전체 시계열 적합</th><td>0.2999</td><td>1.2500</td></tr>
+              <tr><th scope="row">봉우리 검산</th><td>0.2992</td><td>1.25</td></tr>
+            </tbody>
+          </table>
+          <p>봉우리 검산은 양쪽이 관측된 양의 봉우리 9개에서 평형점 오프셋을 빼고 로그 높이를 시간에 회귀합니다. 평균 봉우리 간격으로 진동수를 확인합니다.</p>
+          <p>감쇠 코사인 적합의 잔차 RMSE는 0.038 mm입니다. 공통 데이터는 기본 실험과 생성 조건이 달라 진동수도 다릅니다. 내려받는 CSV에는 적합값과 잔차 열이 함께 들어 있습니다.</p>
+        </div>
+        <div class="experiment-footer">
+          <button class="secondary" type="button" id="export-data">분석 데이터 CSV ↓</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="discussion" class="chapter prose" aria-labelledby="discussion-title">
+      <h2 id="discussion-title">실측 검증</h2>
+      <p class="intro">보고서의 결과는 모의 궤적과 교육용 합성 데이터에 해당합니다. 실물 장치에서는 약 11 µm의 항력 효과를 측정하기 전에 센서 분해능과 반복 측정의 변동을 확인해야 합니다.</p>
+      <ol class="discussion-list">
+        <li><strong>정지 기록.</strong> 추를 움직이지 않고 여러 번 기록해 센서 잡음의 크기를 추정합니다.</li>
+        <li><strong>자유진동 반복.</strong> 초기 변위와 시간축을 맞추고, 조건별 적합 잔차와 계수의 변동을 비교합니다.</li>
+      </ol>
+      <h3 id="sources">원본과 참고 자료</h3>
+      <ul class="source-links">
+        <li><a href="../../">용수철 가상 실험실 원본 ↗</a></li>
+        <li><a href="../start.zip">ERICA 시작 파일과 공통 데이터 ↓</a></li>
+        <li><a href="https://github.com/kimyoungjin06/agentic-visualization-lab/tree/main/examples/physics/spring-lab">모델과 실험 절차 ↗</a></li>
+        <li><a href="https://kisti-globalrnd.github.io/kriss-databook-2025/">보고서 구성 참고 · KRISS 표준과학 연구 데이터북 ↗</a></li>
+      </ul>
+    </section>
+    <footer class="footer"><a href="#overview">맨 위로 ↑</a><span>ERICA 용수철 가상 실험실</span></footer>
+  </main>
+  <aside class="on-page">
+    <nav aria-label="이 페이지에서">
+      <p class="nav-heading">이 페이지에서</p>
+      <a href="#model">모형과 가정</a>
+      <a href="#conditions">실험 조건</a>
+      <a href="#model-effects">운동과 관측</a>
+      <a href="#dataset">검산 데이터</a>
+      <a href="#sources">원본과 참고</a>
+    </nav>
+  </aside>
+</div>
+</body>
+</html>
