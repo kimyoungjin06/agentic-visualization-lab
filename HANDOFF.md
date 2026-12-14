@@ -41,3 +41,9 @@ gh-pages 브랜치의 erica/ 폴더에 참가자 페이지, 파일 두 개, 실�
 ## ERICA 실험 프리셋
 
 [제작 요청문](.agents/skills/interactive-simulation/prompt.md)과 [용수철](examples/physics/spring-lab/README.md)을 연결했다. spring-lab이 Pages 루트이며 기존 피팅은 fit/이다. 강의 시연은 erica/에서 시작한다.
+
+## 재현 검사와 공개 전 검토
+
+[냉각 예제](examples/physics/cooling/README.md)로 주제가 바뀌어도 단위와 검산값을 인계하는지 확인한다. [독립 검토](HARNESS.md#독립-검토)는 스테이지에 올린 파일을 기준으로 한다. 로컬 검토 기록은 커밋하지 않는다.
+
+공기저항과 잡음은 python scripts/check_browser.py로 분리해서 검사한다. Chromium에서 너비 320·390·768·1024·1280px와 CSV 401행을 대조했다. 실제 모바일 기기 검증은 별도다.

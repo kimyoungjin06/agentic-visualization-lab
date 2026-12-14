@@ -50,3 +50,17 @@ index.html을 단독 실행할 수 있다. Python Playwright 및 Chromium 환경
 기본 실험은 1 kg, 64 N/m, 0.6 N·s/m, 변위 8 mm, 50 Hz, 센서 잡음 0 mm다. 실험 시작을 누르면 끝점 포함 401점이다. 공기저항 비교는 바람 없이 항력 면적 0.10 m²를 적용한다. 2 ms 계산 간격의 최대 변위 차이는 약 10.87 µm다. 20 ms 간격의 센서 기록에서 계산한 최대 차이는 약 10.84 µm다. 측정 잡음 비교에서는 센서 표준편차만 0.04 mm로 변경한다. 미지의 실험에서는 강성과 감쇠계수를 추정한다.
 
 [교보재 제작 요청문](../../../.agents/skills/interactive-simulation/prompt.md) · [강의실](https://kimyoungjin06.github.io/agentic-visualization-lab/erica/)
+
+### 브라우저 회귀 검사
+
+저장소 루트에서 Python 3.12 가상 환경을 열고 다음 명령을 실행한다.
+
+```sh
+python -m pip install playwright==1.56.0
+python -m playwright install chromium
+python scripts/check_browser.py
+```
+
+검사 중에만 로컬 서버가 열린다. 시스템에 chromium 명령이 있으면 해당 프로그램을 사용한다. 320·390·768·1024·1280px에서 페이지 폭과 조작기, 수식 렌더링, 터치 시작, 키보드 일시정지와 초기화를 확인한다. 가로로 스크롤할 수 있는 수식은 허용한다.
+
+1280px에서 기본·공기저항·잡음 실험을 각각 8초간 실행한다. 그래프에 센서 점이 표시되는지 확인하고 내려받은 CSV 세 개의 시각 401개를 대조한다. 기본 궤적은 해석해와 비교하고, 항력에 따른 최대 차이와 잡음의 표준편차를 따로 계산한다. 잡음을 켰을 때 마지막 추의 위치는 그대로여야 한다. GitHub Actions에서는 이 검사와 기존 세 검사를 함께 실행한다. 실제 휴대폰과 공개 페이지 확인은 배포 후 별도로 수행한다.

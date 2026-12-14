@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" role="img">
+<title>합성 냉각 모형의 시간별 예측 온도</title>
+<rect width="560" height="280" fill="white"/>
+<g font-family="Pretendard,sans-serif" fill="#18365b" font-size="18">
+<text x="24" y="32">온도 (°C)</text>
+<text x="516" y="260">초</text>
+<path d="M36 224H524" stroke="#69839e" stroke-dasharray="5 4"/>
+<text x="16" y="213">20</text>
+<circle cx="94" cy="64.00" r="6" fill="#006aba"/>
+<text text-anchor="middle" x="94" y="51.00">84.0</text>
+<text text-anchor="middle" x="94" y="260">0</text>
+<circle cx="214" cy="144.00" r="6" fill="#006aba"/>
+<text text-anchor="middle" x="214" y="131.00">52.0</text>
+<text text-anchor="middle" x="214" y="260">60</text>
+<circle cx="334" cy="184.00" r="6" fill="#006aba"/>
+<text text-anchor="middle" x="334" y="171.00">36.0</text>
+<text text-anchor="middle" x="334" y="260">120</text>
+<circle cx="454" cy="204.00" r="6" fill="#006aba"/>
+<text text-anchor="middle" x="454" y="191.00">28.0</text>
+<text text-anchor="middle" x="454" y="260">180</text>
+</g>
+</svg>

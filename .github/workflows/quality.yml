@@ -1,0 +1,26 @@
+name: Quality
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/check_setup.py
+      - run: python -m unittest discover -s tests
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/check_browser.py
+      - name: Spring model and controls
+        working-directory: examples/physics/spring-lab
+        run: |
+          python tests/check.py
+          python tests/air.py
+          python tests/presets.py
