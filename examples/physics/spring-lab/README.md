@@ -29,7 +29,7 @@ print("b (N·s/m)", 2*m*gamma)
 
 [연구 모델](https://github.com/kimyoungjin06/agentic-research-lab/tree/5cd7be8/projects/damped-oscillation)의 감쇠 코사인을 평형점 기준의 자유진동으로 확장한다. 초기 속도 0을 적용한 해석해를 감쇠비별로 계산한다. 실제 센서가 아닌 모의 변위만 내보내며 매번 독립 잡음을 생성한다. CSV에는 time_s 또는 time_ms와 position_mm만 있다. 가속도와 속도는 이론값이다.
 
-index.html을 단독 실행할 수 있다. Python Playwright 및 Chromium 환경에서 이 폴더의 `python3 tests/check.py`로 드래그, 터치, 에너지, 블라인드, 50 Hz 기록과 다운로드를 검사한다.
+저장소의 디렉터리 구조를 유지한 채 index.html을 열면 공통 서체와 수식도 표시된다. [서체와 수식](../type/README.md) Python Playwright 및 Chromium 환경에서 이 폴더의 `python3 tests/check.py`로 드래그, 터치, 에너지, 블라인드, 50 Hz 기록과 다운로드를 검사한다.
 
 ## 실습 3 · 바람과 측정 잡음
 

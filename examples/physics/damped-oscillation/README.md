@@ -11,7 +11,7 @@
 
 ## 실행
 
-[index.html](index.html)을 내려받아 브라우저에서 연다. 데이터와 모델은 파일 안에 있다. 2배 버튼은 기준 γ의 두 배를 적용하고 현재 진동수를 유지한다. 적합값 버튼은 γ와 f를 모두 복원한다. 관측점 401개는 고정한다.
+저장소를 내려받고 [index.html](index.html)을 브라우저에서 연다. 데이터와 모델은 HTML에 들어 있고, 서체와 수식은 옆의 [type 폴더](../type/README.md)를 사용한다. 2배 버튼은 기준 γ의 두 배를 적용하고 현재 진동수를 유지한다. 적합값 버튼은 γ와 f를 모두 복원한다. 관측점 401개는 고정한다.
 
 [연구 원본](https://github.com/kimyoungjin06/agentic-research-lab/tree/5cd7be82ef85a39f356d8f5b5cc4296d87e600270dfc26702cc89877426e316b/exports/damped-oscillation)을 같은 상위 폴더의 agentic-research-lab에 복제한 후 이 디렉터리에서 실행한다.
 
